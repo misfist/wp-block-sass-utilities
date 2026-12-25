@@ -1,0 +1,26 @@
+// config/_breakpoints.scss
+
+/// Named breakpoints, used by the breakpoint mixins.
+///
+/// A theme can replace the whole map to use its own names and widths.
+///
+/// @example scss
+///   @use 'wp-block-sass-utilities/config' with (
+///     $breakpoints: (
+///       sm: 600px,
+///       md: 782px,
+///       lg: 1200px,
+///     )
+///   );
+///
+/// @type Map
+$breakpoints: (
+	xs: 468px,
+	sm: 600px,
+	tablet: 650px,
+	md: 768px,
+	mdwp: 782px, // WordPress admin breakpoint.
+	lg: 1024px,
+	xl: 1280px,
+	'2xl': 1600px, // 100rem.
+) !default;

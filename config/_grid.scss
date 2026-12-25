@@ -1,0 +1,51 @@
+// config/_grid.scss
+@use 'sass:map';
+@use 'functions' as *;
+
+/// Default maximum number of columns in a grid.
+///
+/// @type Number
+$grid-columns: 3 !default;
+
+/// Minimum column width by number of columns.
+///
+/// @type Map
+$grid-min-cols: (
+	2: 24rem,
+	3: 18rem,
+) !default;
+
+/// Default minimum column width, for the default number of columns.
+///
+/// Falls back to 18rem when $grid-columns has no entry in $grid-min-cols.
+///
+/// @type Number
+$grid-min-col: if(map.has-key($grid-min-cols, $grid-columns), map.get($grid-min-cols, $grid-columns), 18rem) !default;
+
+/// Smallest value of the fluid gap between columns.
+///
+/// @type Number
+$grid-gap-min: 1.5rem !default;
+
+/// Largest value of the fluid gap between columns.
+///
+/// Kept as a literal because container and media queries can't use var().
+/// $grid-container is calculated from it.
+///
+/// @type Number
+$grid-gap-max: 2rem !default;
+
+/// Fluid gap between columns, from $grid-gap-min to $grid-gap-max.
+///
+/// @type String
+$grid-gap: clamp($grid-gap-min, 1rem + 2vw, $grid-gap-max) !default;
+
+/// Container width at which a grid with the default number of columns fits.
+///
+/// @type String
+$grid-container: grid-width($grid-columns, $grid-min-col, $grid-gap-max) !default;
+
+/// Fluid padding for cards and grid items.
+///
+/// @type String
+$fluid-padding: clamp(1.5rem, 1rem + 3.4375vw, 4rem) !default;

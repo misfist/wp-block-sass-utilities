@@ -1,0 +1,106 @@
+// config/_tokens.scss
+@use 'sass:map';
+@use 'functions' as *;
+
+/// Semantic color slugs a theme is expected to define in settings.color.palette.
+///
+/// The components use these slugs by default, so a theme that defines them
+/// needs no configuration.
+/// The set follows the convention used by the default WordPress themes.
+///
+/// - base:     Page background.
+/// - contrast: Body text, and the main color for buttons and UI.
+/// - accent-1 through accent-6: Highlight colors.
+///
+/// The list is documentation. Nothing in the package reads it, so a theme
+/// that defines other slugs can still use every function and mixin.
+///
+/// @type List
+$color-tokens: (
+	'base',
+	'contrast',
+	'accent-1',
+	'accent-2',
+	'accent-3',
+	'accent-4',
+	'accent-5',
+	'accent-6',
+) !default;
+
+/// Text color to use on each background color.
+///
+/// Sass can't calculate contrast for colors defined as CSS custom properties,
+/// because their values only exist in the browser. This map states the pairing
+/// outright: each key is a background color slug, and its value is the slug of
+/// the color that reads well on top of it.
+///
+/// Keys and values are slugs from settings.color.palette or settings.custom.color
+/// in theme.json. The
+/// accent pairings below are starting points. Which accents take base and
+/// which take contrast depends on the theme's palette, so a theme should
+/// override the whole map.
+///
+/// @example scss
+///   @use 'wp-block-sass-utilities/config' with (
+///     $color-pairs: (
+///       'base': 'contrast',
+///       'contrast': 'base',
+///       'accent-1': 'base',
+///       'accent-2': 'contrast',
+///     )
+///   );
+///
+/// @type Map
+$color-pairs: (
+	'base': 'contrast',
+	'contrast': 'base',
+	'accent-1': 'base',
+	'accent-2': 'contrast',
+	'accent-3': 'contrast',
+	'accent-4': 'contrast',
+	'accent-5': 'base',
+	'accent-6': 'base',
+) !default;
+
+/// Returns the slug of the text color that pairs with a background color.
+///
+/// @param {String} $background Background color slug.
+/// @return {String} Text color slug.
+/// @throws Error if $background has no entry in $color-pairs.
+///
+/// @example scss
+///   color(pair('contrast')); /// var(--wp--preset--color--base)
+@function pair($background) {
+	@if not map.has-key($color-pairs, $background) {
+		@error 'No text color is paired with `#{$background}`. Add it to $color-pairs. Known: #{map.keys($color-pairs)}.';
+	}
+
+	$text: map.get($color-pairs, $background);
+
+	@return $text;
+}
+
+/// Emits a background class for each color in $color-pairs, with the paired
+/// text color.
+///
+/// WordPress generates these classes for palette colors only, and doesn't set
+/// a text color on them. This covers both, so custom colors get a class too.
+/// For palette colors the background rule repeats what core already outputs,
+/// with the same value.
+///
+/// Call it once, from the theme's stylesheet.
+///
+/// @example scss
+///   @include wp.background-classes;
+@mixin background-classes {
+	@each $background, $text in $color-pairs {
+		.has-#{$background}-background-color {
+			background-color: color($background);
+			color: color($text);
+
+			a {
+				color: color($text);
+			}
+		}
+	}
+}

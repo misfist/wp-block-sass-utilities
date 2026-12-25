@@ -1,0 +1,43 @@
+$darks:
+	'black', blue-alt, blue-darkest, tertiary, 'blue', gray-dark, gray-darkest,
+	primary, red-dark, red-darkest, 'red', secondary, tertiary;
+
+$lights:
+	blue-light, gray-light, gray-lightest, red-light, red-lightest, 'white',
+	yellow-light;
+
+$colors: $lights, $darks;
+
+@each $color in $colors {
+	.has-#{$color}-color {
+		color: var(--wp--custom--color--#{$color});
+	}
+
+	.has-link-color {
+		color: var(--wp--custom--color--#{$color});
+
+		a {
+			color: var(--wp--custom--color--#{$color});
+		}
+	}
+
+	.has-#{$color}-background-color {
+		background-color: var(--wp--custom--color--#{$color});
+	}
+}
+
+@each $dark in $darks {
+	.has-#{$dark}-background-color {
+		color: var(--wp--custom--color--white);
+
+		a {
+			color: var(--wp--custom--color--white);
+		}
+	}
+}
+
+@each $light in $lights {
+	.has-#{$light}-background-color {
+		color: var(--wp--custom--color--gray-darkest);
+	}
+}

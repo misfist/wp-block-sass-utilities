@@ -1,0 +1,15 @@
+/**
+ * wp-block-sass-utilities
+ *
+ * Forwards every utility module, so one `@use 'wp-block-sass-utilities/config'` gives
+ * access to all of it, and one `with (...)` configures all of it.
+ *
+ * The order matters. Sass can configure a module only the first time it is
+ * loaded, so each module is forwarded before any later module that uses it.
+ */
+
+@forward 'functions';
+@forward 'breakpoints';
+@forward 'tokens';
+@forward 'grid';
+@forward 'layout';

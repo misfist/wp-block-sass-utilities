@@ -1,0 +1,73 @@
+// components/_button.scss
+@use '../config/functions' as *;
+@use '../config/tokens' as *;
+
+/// Background color slug of a button at rest.
+///
+/// The text color comes from $color-pairs, so a slug used here needs an entry
+/// there.
+///
+/// @type String
+$button-background: 'contrast' !default;
+
+/// Background color slug of a button on hover and focus.
+///
+/// @type String
+$button-hover-background: 'accent-1' !default;
+
+/// Corner radius of a button.
+///
+/// @type Number|String
+$button-radius: 9999px !default;
+
+/// Padding of a button, vertical then horizontal.
+///
+/// @type String
+$button-padding: spacing(20) spacing(40) !default;
+
+/// Text transform of a button label.
+///
+/// @type String
+$button-text-transform: none !default;
+
+/// Letter spacing of a button label.
+///
+/// @type Number|String
+$button-letter-spacing: normal !default;
+
+/// Duration of the color change on hover and focus.
+///
+/// @type Number
+$button-transition-duration: 150ms !default;
+
+/// Base button look.
+///
+/// Colors come from $button-background, $button-hover-background and the
+/// text colors paired with them in $color-pairs. Font family, size and line
+/// height are inherited, so the button follows the surrounding text.
+@mixin button {
+	appearance: none;
+	display: inline-block;
+	border: 0;
+	background-color: color($button-background);
+	color: color(pair($button-background));
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	letter-spacing: $button-letter-spacing;
+	text-transform: $button-text-transform;
+	padding: $button-padding;
+	border-radius: $button-radius;
+	transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	transition-duration: $button-transition-duration;
+
+	&:hover,
+	&:focus {
+		background-color: color($button-hover-background);
+		color: color(pair($button-hover-background));
+	}
+}

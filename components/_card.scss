@@ -1,0 +1,89 @@
+// components/_card.scss
+@use '../config/functions' as *;
+
+/// Corner radius of a card.
+///
+/// @type Number|String
+$card-radius: 0.5rem !default;
+
+/// Box shadow of a card.
+///
+/// @type String
+$card-shadow: none !default;
+
+/// Padding of the card body.
+///
+/// @type Number|String
+$card-padding: spacing(40) !default;
+
+/// Gap between items inside the card body and the actions row.
+///
+/// @type Number|String
+$card-gap: spacing(20) !default;
+
+/// Space below the card title.
+///
+/// @type Number|String
+$card-title-spacing: spacing(40) !default;
+
+/// Color slug of a card title link on hover and focus.
+///
+/// @type String
+$card-title-hover-color: 'accent-1' !default;
+
+/// Base card layout.
+@mixin card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: $card-radius;
+	box-shadow: $card-shadow;
+}
+
+/// Card heading.
+@mixin card-title {
+	display: flex;
+	align-items: center;
+	gap: $card-gap;
+	margin-bottom: $card-title-spacing;
+	font-weight: 700;
+
+	a {
+		color: inherit;
+
+		&:hover,
+		&:focus {
+			color: color($card-title-hover-color);
+			text-decoration: none;
+		}
+	}
+}
+
+/// Card content area.
+@mixin card-body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: $card-gap;
+	padding: $card-padding;
+
+	:where(p) {
+		flex-grow: 1;
+	}
+}
+
+/// Card button row.
+@mixin card-actions {
+	display: flex;
+	margin-top: auto;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: $card-gap;
+}
+
+/// Card with the body beside the image.
+@mixin card-side {
+	align-items: stretch;
+	flex-direction: row;
+}

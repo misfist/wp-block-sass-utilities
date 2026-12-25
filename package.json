@@ -1,0 +1,14 @@
+{
+	"name": "wp-block-sass-utilities",
+	"version": "0.1.0",
+	"description": "Sass functions, mixins and components for WordPress block themes, built on theme.json presets.",
+	"sass": "config/index.scss",
+	"style": "config/index.scss",
+	"files": [
+		"config",
+		"components"
+	],
+	"peerDependencies": {
+		"sass": ">=1.33.0"
+	}
+}

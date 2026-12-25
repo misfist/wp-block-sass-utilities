@@ -1,0 +1,14 @@
+/**
+ * Components
+ *
+ * Ready-made mixins with design opinions: button, card and menu. They are
+ * separate from the utilities in config/ so a theme loads them only if it
+ * wants them.
+ *
+ * They read colors through the utilities in config/, and take their color
+ * pairs from $color-pairs there.
+ */
+
+@forward 'button';
+@forward 'card';
+@forward 'menu';

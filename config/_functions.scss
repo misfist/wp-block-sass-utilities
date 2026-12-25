@@ -1,0 +1,185 @@
+// config/_functions.scss
+@use 'sass:list';
+@use 'sass:math';
+@use 'sass:string';
+
+/// Preset types WordPress outputs as custom properties from theme.json.
+///
+/// @type List
+$preset-types: (
+	'aspect-ratio',
+	'color',
+	'duotone',
+	'font-family',
+	'font-size',
+	'gradient',
+	'shadow',
+	'spacing',
+) !default;
+
+/// Digit characters, used to detect number-to-letter boundaries in slugs.
+///
+/// @type List
+$slug-digits: ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+
+/// Converts a slug the way WordPress does when it builds preset property names.
+///
+/// WordPress puts a hyphen wherever a digit is followed by a letter,
+/// so 5x becomes 5-x and 2xl becomes 2-xl. Letters followed by digits
+/// are left alone, so h1 stays h1.
+///
+/// @param {String|Number} $slug Preset slug as defined in theme.json.
+/// @return {String} Slug as WordPress outputs it in the custom property name.
+///
+/// @example scss
+///   wp-slug(5x);  /// 5-x
+///   wp-slug(2xl); /// 2-xl
+///   wp-slug(sm);  /// sm
+@function wp-slug($slug) {
+	$slug: '#{$slug}';
+	$length: string.length($slug);
+	$result: '';
+
+	@for $i from 1 through $length {
+		$char: string.slice($slug, $i, $i);
+		$result: $result + $char;
+
+		@if $i < $length {
+			$next: string.slice($slug, $i + 1, $i + 1);
+			$char-is-digit: list.index($slug-digits, $char);
+			$next-is-digit: list.index($slug-digits, $next);
+
+			@if $char-is-digit and not $next-is-digit and '-' != $next {
+				$result: $result + '-';
+			}
+		}
+	}
+
+	@return $result;
+}
+
+/// Returns a reference to a WordPress preset custom property.
+///
+/// @param {String} $type Preset type, e.g. color, spacing, font-size.
+/// @param {String|Number} $slug Preset slug as defined in theme.json.
+/// @return {String} CSS var() reference.
+/// @throws Error if $type is not a known preset type.
+@function preset($type, $slug) {
+	@if not list.index($preset-types, $type) {
+		@error 'Unknown preset type `#{$type}`. Expected one of: #{$preset-types}.';
+	}
+
+	@return var(--wp--preset--#{$type}--#{wp-slug($slug)});
+}
+
+/// Returns a reference to a theme.json custom property.
+///
+/// Keys are passed outermost first, in kebab-case.
+///
+/// @param {String} $keys... Nested keys under settings.custom.
+/// @return {String} CSS var() reference.
+///
+/// @example scss
+///   custom('radius', 'card'); /// var(--wp--custom--radius--card)
+@function custom($keys...) {
+	$path: '';
+
+	@each $key in $keys {
+		@if '' == $path {
+			$path: $key;
+		} @else {
+			$path: '#{$path}--#{$key}';
+		}
+	}
+
+	@return var(--wp--custom--#{$path});
+}
+
+/// Returns a reference to a theme.json color, from the palette or custom colors.
+///
+/// Not every color is exposed to the Block Editor. Palette colors are output
+/// as --wp--preset--color--*, and colors under settings.custom.color as
+/// --wp--custom--color--*. This looks for the palette color first and falls
+/// back to the custom color, so a slug can live in either place.
+///
+/// @param {String} $slug Color slug, e.g. base, contrast, accent-1.
+/// @return {String} CSS var() reference with a custom color fallback.
+///
+/// @example scss
+///   color('red-dark');
+///   /// var(--wp--preset--color--red-dark, var(--wp--custom--color--red-dark))
+@function color($slug) {
+	$custom-color: custom-color($slug);
+	$reference: var(--wp--preset--color--#{wp-slug($slug)}, #{$custom-color});
+
+	@return $reference;
+}
+
+/// Returns a reference to a theme.json custom color.
+///
+/// For colors defined under settings.custom.color rather than the palette.
+///
+/// @param {String} $slug Custom color slug, e.g. gray-900.
+/// @return {String} CSS var() reference.
+@function custom-color($slug) {
+	@return custom('color', $slug);
+}
+
+/// Returns a reference to a theme.json font family.
+///
+/// @param {String} $slug Font family slug, e.g. sans, serif.
+/// @return {String} CSS var() reference.
+@function font($slug) {
+	@return preset('font-family', $slug);
+}
+
+/// Returns a reference to a theme.json font size.
+///
+/// @param {String} $slug Font size slug, e.g. small, large.
+/// @return {String} CSS var() reference.
+@function font-size($slug) {
+	@return preset('font-size', $slug);
+}
+
+/// Returns a reference to a theme.json line height.
+///
+/// Line heights are not a WordPress preset type, so this reads them from
+/// settings.custom.line-height.
+///
+/// @param {String} $slug Line height slug, e.g. base, 3x.
+/// @return {String} CSS var() reference.
+@function line-height($slug) {
+	@return custom('line-height', wp-slug($slug));
+}
+
+/// Returns a reference to a theme.json spacing size.
+///
+/// @param {String|Number} $step Spacing slug, e.g. 30, 40.
+/// @return {String} CSS var() reference.
+@function spacing($step) {
+	@return preset('spacing', $step);
+}
+
+/// Returns the container width at which a grid of the given columns fits.
+///
+/// Columns are at least $min-col wide, with $gap between them.
+///
+/// @param {Number} $columns Number of columns.
+/// @param {Number} $min-col Minimum column width.
+/// @param {Number|String} $gap Gap between columns, a length or var().
+/// @return {String} calc() expression.
+@function grid-width($columns, $min-col, $gap) {
+	@return calc((#{$min-col} * #{$columns}) + (#{$gap} * #{$columns - 1}));
+}
+
+/// Converts a pixel value to rem.
+///
+/// @param {Number} $pixels The value in pixels.
+/// @param {Number} $base-font-size [16px] The root font size to divide by.
+/// @return {Number} The value in rem.
+///
+/// @example scss
+///   px-to-rem(801px); /// 50.0625rem
+@function px-to-rem($pixels, $base-font-size: 16px) {
+	@return math.div($pixels, $base-font-size) * 1rem;
+}
