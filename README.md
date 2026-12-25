@@ -82,6 +82,7 @@ The components assume the theme defines these slugs in `settings.color.palette` 
 
 | Slug | Role |
 |---|---|
+| `black`, `white` | Fixed colors that every palette includes |
 | `base` | Page background |
 | `contrast` | Body text, and the main color for buttons and UI |
 | `accent-1` through `accent-6` | Highlight colors |
@@ -157,7 +158,7 @@ $color-pairs: (
 
 WordPress generates these classes for palette colors only, and doesn't set a text color on them. This mixin covers both, so custom colors get a class too. For palette colors the background rule repeats what core already outputs, with the same value. It's a mixin, so nothing is emitted until a theme calls it.
 
-The accent pairings in the defaults are starting points. Which accents take `base` and which take `contrast` depends on the theme's palette, so most themes should override the whole map.
+The defaults pair `black` with `white` and `white` with `black`. They also assume `accent-2` through `accent-6` run from dark to light, so the darker accents take `base` text and the lighter ones take `contrast` text, and that `accent-1` reads well with `base` text. A theme whose accents run in a different order should override the whole map.
 
 ## Configuring
 
@@ -200,7 +201,7 @@ Sass allows configuration only once, on the first load of a module. If a theme u
 | Variable | Default | Purpose |
 |---|---|---|
 | `$breakpoints` | `xs` through `2xl` | Names and widths for the breakpoint mixins |
-| `$color-tokens` | `base`, `contrast`, `accent-1` to `accent-6` | Lists the color slugs the components expect. Nothing reads it |
+| `$color-tokens` | `black`, `white`, `base`, `contrast`, `accent-1` to `accent-6` | Lists the color slugs the components expect. Nothing reads it |
 | `$color-pairs` | See above | Text color for each background color |
 | `$grid-columns` | `3` | Default maximum columns for `auto-grid()` |
 | `$grid-min-cols` | `2: 24rem, 3: 18rem` | Minimum column width by column count |
