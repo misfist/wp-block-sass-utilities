@@ -20,7 +20,9 @@ $grid-min-cols: (
 /// Falls back to 18rem when $grid-columns has no entry in $grid-min-cols.
 ///
 /// @type Number
-$grid-min-col: if(map.has-key($grid-min-cols, $grid-columns), map.get($grid-min-cols, $grid-columns), 18rem) !default;
+$grid-min-col: map.get($grid-min-cols, $grid-columns) !default;
+// map.get() returns null when $grid-columns has no entry, so the fallback applies.
+$grid-min-col: 18rem !default;
 
 /// Smallest value of the fluid gap between columns.
 ///
