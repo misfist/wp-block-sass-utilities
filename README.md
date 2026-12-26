@@ -74,7 +74,34 @@ The components are loaded separately:
 }
 ```
 
-`@use 'wp-block-sass-utilities/config' as *` skips the `wp.` prefix. The names `color`, `font` and `custom` are common, so a namespace is safer.
+### Ways to Load It
+
+There's more than one way to load the utilities. Which is best depends on how many files use them.
+
+| Way | In a file | Notes |
+|---|---|---|
+| With a namespace | `@use 'wp-block-sass-utilities/config' as wp;` gives `wp.color('base')` | Always clear where a name comes from. Good for a few files. |
+| Without a namespace | `@use 'wp-block-sass-utilities/config' as *;` gives `color('base')` | Shorter calls. See the note on names below. |
+| A local file that forwards the package | `@use 'config' as *;` | One place for configuration and a short import in every file. Good for a theme with many partials. |
+| Injected by the build | Nothing, because the build adds the `@use` | The Sass loader's `additionalData` option can prepend it to every file. The files can't be read on their own. |
+
+**The local file.** Create a file such as `_config.scss` in the theme's SCSS folder with one line:
+
+```scss
+@forward 'wp-block-sass-utilities/config';
+```
+
+Files in that folder then use `@use 'config' as *;`, and files in subfolders use `@use '../config' as *;`. Configuration goes on the `@forward`, in one place:
+
+```scss
+@forward 'wp-block-sass-utilities/config' with (
+	$breakpoints: ( sm: 600px, md: 782px, lg: 1200px )
+);
+```
+
+The entry stylesheet should load that file before anything else, because Sass allows configuring a module only the first time it loads. Leave out `as *` and the calls need a prefix: `@use 'config';` gives `config.color('base')`.
+
+**Names without a namespace.** `color`, `font` and `custom` are common names. A function called `color()` takes priority over the CSS `color()` function. A stylesheet that never uses the CSS one is unaffected. One that does should keep a namespace.
 
 ## Color Mappings
 
