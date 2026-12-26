@@ -99,7 +99,7 @@ $color-pairs: (
 /// Call it once, from the theme's stylesheet.
 ///
 /// @example scss
-///   @include wp.background-classes;
+///   @include config.background-classes;
 @mixin background-classes {
 	@each $background, $text in $color-pairs {
 		.has-#{$background}-background-color {

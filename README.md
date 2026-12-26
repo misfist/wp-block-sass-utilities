@@ -44,22 +44,22 @@ With a bundler, add `node_modules` to the Sass `loadPaths` option.
 ## Using It
 
 ```scss
-@use 'wp-block-sass-utilities/config' as wp;
+@use 'wp-block-sass-utilities/config' as config;
 
 .entry-title {
-	color: wp.color('contrast');
-	margin-bottom: wp.spacing(40);
+	color: config.color('contrast');
+	margin-bottom: config.spacing(40);
 }
 
 .entry-grid {
-	@include wp.auto-grid(3);
+	@include config.auto-grid(3);
 }
 ```
 
 The components are loaded separately:
 
 ```scss
-@use 'wp-block-sass-utilities/config' as wp;
+@use 'wp-block-sass-utilities/config' as config;
 @use 'wp-block-sass-utilities/components' as components;
 
 .wp-block-button__link {
@@ -68,7 +68,7 @@ The components are loaded separately:
 
 .entry-card {
 	@include components.card;
-	@include wp.breakpoint-up(md) {
+	@include config.breakpoint-up(md) {
 		@include components.card-side;
 	}
 }
@@ -80,7 +80,7 @@ There's more than one way to load the utilities. Which is best depends on how ma
 
 | Way | In a file | Notes |
 |---|---|---|
-| With a namespace | `@use 'wp-block-sass-utilities/config' as wp;` gives `wp.color('base')` | Always clear where a name comes from. Good for a few files. |
+| With a namespace | `@use 'wp-block-sass-utilities/config' as config;` gives `config.color('base')` | Always clear where a name comes from. Good for a few files. |
 | Without a namespace | `@use 'wp-block-sass-utilities/config' as *;` gives `color('base')` | Shorter calls. See the note on names below. |
 | A local file that forwards the package | `@use 'config' as *;` | One place for configuration and a short import in every file. Good for a theme with many partials. |
 | Injected by the build | Nothing, because the build adds the `@use` | The Sass loader's `additionalData` option can prepend it to every file. The files can't be read on their own. |
@@ -180,7 +180,7 @@ $color-pairs: (
 `background-classes()` emits a `.has-{slug}-background-color` class for every background in `$color-pairs`, with the paired text color and link color:
 
 ```scss
-@include wp.background-classes;
+@include config.background-classes;
 ```
 
 WordPress generates these classes for palette colors only, and doesn't set a text color on them. This mixin covers both, so custom colors get a class too. For palette colors the background rule repeats what core already outputs, with the same value. It's a mixin, so nothing is emitted until a theme calls it.
@@ -192,7 +192,7 @@ The defaults pair `black` with `white` and `white` with `black`. They also assum
 Every variable is declared with `!default`, so a theme overrides it with `with (...)` on the first `@use`:
 
 ```scss
-@use 'wp-block-sass-utilities/config' as wp with (
+@use 'wp-block-sass-utilities/config' as config with (
 	$breakpoints: (
 		sm: 600px,
 		md: 782px,
@@ -213,7 +213,7 @@ The components are configured the same way, on their own `@use`:
 @use 'wp-block-sass-utilities/components' as components with (
 	$button-background: 'accent-1',
 	$button-hover-background: 'contrast',
-	$card-radius: wp.custom('radius', 'card')
+	$card-radius: config.custom('radius', 'card')
 );
 ```
 
