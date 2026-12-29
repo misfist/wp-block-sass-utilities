@@ -34,12 +34,12 @@ $form-choice-border-color: color('contrast') !default;
 /// Background color of a checkbox or radio at rest.
 ///
 /// @type Color|String
-$form-choice-background: color('base') !default;
+$form-choice-background-color: color('base') !default;
 
 /// Background and border color of a checkbox or radio when it is checked.
 ///
 /// @type Color|String
-$form-choice-background-checked: color('accent-1') !default;
+$form-choice-background-color-checked: color('accent-1') !default;
 
 /// Color of the check mark, the dash and the radio dot.
 ///
@@ -89,12 +89,12 @@ $form-choice-width-switch: 2.25em !default;
 /// Background and border color of a switch at rest.
 ///
 /// @type Color|String
-$form-choice-background-switch: color('accent-5') !default;
+$form-choice-background-color-switch: color('accent-5') !default;
 
 /// Background color of the switch knob.
 ///
 /// @type Color|String
-$form-choice-background-knob-switch: color('white') !default;
+$form-choice-background-color-knob-switch: color('white') !default;
 
 /// Corner radius of a switch.
 ///
@@ -128,7 +128,7 @@ $form-choice-duration-switch: 100ms !default;
 	margin: 0;
 	margin-inline-end: $form-choice-gap;
 	border: $form-choice-border-width solid $form-choice-border-color;
-	background-color: $form-choice-background;
+	background-color: $form-choice-background-color;
 	color: $form-choice-color;
 	font-size: inherit;
 	vertical-align: middle;
@@ -154,8 +154,8 @@ $form-choice-duration-switch: 100ms !default;
 
 	&:checked,
 	&:indeterminate {
-		border-color: $form-choice-background-checked;
-		background-color: $form-choice-background-checked;
+		border-color: $form-choice-background-color-checked;
+		background-color: $form-choice-background-color-checked;
 	}
 
 	&:checked::before {
@@ -183,7 +183,7 @@ $form-choice-duration-switch: 100ms !default;
 
 	&:checked {
 		border-width: $form-choice-ring-radio;
-		border-color: $form-choice-background-checked;
+		border-color: $form-choice-background-color-checked;
 		background-color: $form-choice-color;
 	}
 }
@@ -202,9 +202,9 @@ $form-choice-duration-switch: 100ms !default;
 	height: $form-choice-size;
 	margin: 0;
 	margin-inline-end: $form-choice-gap;
-	border: $form-choice-border-width solid $form-choice-background-switch;
+	border: $form-choice-border-width solid $form-choice-background-color-switch;
 	border-radius: $form-choice-radius-switch;
-	background-color: $form-choice-background-switch;
+	background-color: $form-choice-background-color-switch;
 	font-size: inherit;
 	vertical-align: middle;
 	cursor: pointer;
@@ -216,14 +216,14 @@ $form-choice-duration-switch: 100ms !default;
 		height: 100%;
 		aspect-ratio: 1;
 		border-radius: 50%;
-		background-color: $form-choice-background-knob-switch;
+		background-color: $form-choice-background-color-knob-switch;
 		content: '';
 		transition: margin-inline-start $form-choice-duration-switch ease-in-out;
 	}
 
 	&:checked {
-		border-color: $form-choice-background-checked;
-		background-color: $form-choice-background-checked;
+		border-color: $form-choice-background-color-checked;
+		background-color: $form-choice-background-color-checked;
 	}
 
 	&:checked::before {

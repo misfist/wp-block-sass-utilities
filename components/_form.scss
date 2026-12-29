@@ -41,7 +41,7 @@ $form-font-weight-field: normal !default;
 /// Background color of fields.
 ///
 /// @type Color|String
-$form-background-field: color('base') !default;
+$form-background-color-field: color('base') !default;
 
 /// Text color of fields and their placeholders.
 ///
@@ -175,7 +175,7 @@ $form-selectors-field: (
 	padding: $form-padding-field;
 	border: $form-border-width-field solid $form-border-color-field;
 	border-radius: $form-radius-field;
-	background-color: $form-background-field;
+	background-color: $form-background-color-field;
 	color: $form-color-field;
 
 	&::placeholder {

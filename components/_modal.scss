@@ -30,7 +30,7 @@
 /// Any CSS color value. The default reads the base color from theme.json.
 ///
 /// @type Color|String
-$modal-background: color('base') !default;
+$modal-background-color: color('base') !default;
 
 /// Text color of the modal.
 ///
@@ -73,7 +73,7 @@ $modal-spacing-title: spacing(40, 1.5rem) !default;
 /// Color of the page behind the modal.
 ///
 /// @type Color|String
-$modal-background-backdrop: rgb(0 0 0 / 0.5) !default;
+$modal-background-color-backdrop: rgb(0 0 0 / 0.5) !default;
 
 /// Width and height of the close button.
 ///
@@ -110,7 +110,7 @@ $modal-offset-close: spacing(30, 1rem) !default;
 	overflow: hidden;
 	border: 0;
 	border-radius: $modal-radius;
-	background-color: $modal-background;
+	background-color: $modal-background-color;
 	color: $modal-color;
 	box-shadow: $modal-shadow;
 
@@ -120,7 +120,7 @@ $modal-offset-close: spacing(30, 1rem) !default;
 	}
 
 	&::backdrop {
-		background: $modal-background-backdrop;
+		background: $modal-background-color-backdrop;
 	}
 }
 
@@ -218,7 +218,7 @@ $modal-offset-close: spacing(30, 1rem) !default;
 // 	overflow: hidden;
 // 	border: 0;
 // 	border-radius: $modal-radius;
-// 	background-color: $modal-background;
+// 	background-color: $modal-background-color;
 // 	color: $modal-color;
 // 	box-shadow: $modal-shadow;
 //
@@ -228,7 +228,7 @@ $modal-offset-close: spacing(30, 1rem) !default;
 // 	}
 //
 // 	&::backdrop {
-// 		background: $modal-background-backdrop;
+// 		background: $modal-background-color-backdrop;
 // 	}
 // }
 //

@@ -258,8 +258,8 @@ The components are configured the same way, on their own `@use`. Their variables
 ```scss
 @use 'wp-block-sass-utilities/config' as *;
 @use 'wp-block-sass-utilities/components' with (
-	$button-background: color('accent-1'),
-	$button-background-hover: color('contrast'),
+	$button-background-color: color('accent-1'),
+	$button-background-color-hover: color('contrast'),
 	$card-radius: custom('radius', 'card')
 );
 ```
@@ -267,6 +267,20 @@ The components are configured the same way, on their own `@use`. Their variables
 Sass allows configuration only once, on the first load of a module. If a theme uses the package in several files, the `with (...)` belongs in one entry file that loads first. Other files then use the package without `with`.
 
 ## Variable Reference
+
+### How Variables Are Named
+
+A component variable is named `$family-property-modifiers`. The family is the component, the property is the CSS property it sets, and anything after that narrows it to a part, a state or a type:
+
+| Variable | Family | Property | Modifiers |
+|---|---|---|---|
+| `$button-background-color` | button | background-color | |
+| `$button-background-color-hover` | button | background-color | hover |
+| `$card-spacing-title` | card | spacing | title |
+| `$form-border-color-field` | form | border-color | field |
+| `$form-choice-size-mark-checkbox` | form-choice | size | mark, checkbox |
+
+Because the property comes first, an editor's autocomplete lists every variable for one property together, such as every `$form-background-color-…`. A variable that applies to every part has no modifier. A name with a variant, such as `outline`, or a type, such as `checkbox`, applies to that one only.
 
 ### Breakpoints, Grid and Tokens
 
@@ -320,9 +334,9 @@ The variables below belong to `components/`, and are configured on `@use 'wp-blo
 
 | Variable | Default |
 |---|---|
-| `$button-background` | `color('contrast')` |
+| `$button-background-color` | `color('contrast')` |
 | `$button-color` | `color('base')` |
-| `$button-background-hover` | `color('accent-1')` |
+| `$button-background-color-hover` | `color('accent-1')` |
 | `$button-color-hover` | `color('base')` |
 | `$button-radius` | `radius(pill, 9999px)` |
 | `$button-padding` | `spacing(20, 0.5rem) spacing(40, 1.5rem)` |
@@ -330,12 +344,12 @@ The variables below belong to `components/`, and are configured on `@use 'wp-blo
 | `$button-letter-spacing` | `normal` |
 | `$button-transition-duration` | `150ms` |
 | `$button-selectors` | `button`, `input[type="submit"]`, `input[type="button"]`, `input[type="reset"]` |
-| `$button-background-outline` | `transparent` |
-| `$button-border-color-outline` | `$button-background` |
-| `$button-color-outline` | `$button-background` |
+| `$button-background-color-outline` | `transparent` |
+| `$button-border-color-outline` | `$button-background-color` |
+| `$button-color-outline` | `$button-background-color` |
 | `$button-border-width-outline` | `1px` |
 
-The outline variables follow `$button-background`, so one override changes both the solid button and the outline. Setting an outline variable makes the outline different. On hover and focus, the outline fills with the hover colors.
+The outline variables follow `$button-background-color`, so one override changes both the solid button and the outline. Setting an outline variable makes the outline different. On hover and focus, the outline fills with the hover colors.
 
 Font family, size and line height are inherited.
 
@@ -401,7 +415,7 @@ The defaults read `theme.json`, using the slugs from `block-starter`. A theme ca
 | `$form-font-size-field` | `font-size('normal')` |
 | `$form-line-height-field` | `line-height('normal')`, from `settings.custom.line-height` |
 | `$form-font-weight-field` | `normal` |
-| `$form-background-field` | `color('base')` |
+| `$form-background-color-field` | `color('base')` |
 | `$form-color-field` | `color('contrast')` |
 | `$form-border-width-field` | `1px` |
 | `$form-border-color-field` | `color('contrast')` |
@@ -443,8 +457,8 @@ A checkbox can also be indeterminate, which shows a minus. A radio's checked sta
 | `$form-choice-size` | `1.25em` |
 | `$form-choice-border-width` | `1px` |
 | `$form-choice-border-color` | `color('contrast')` |
-| `$form-choice-background` | `color('base')` |
-| `$form-choice-background-checked` | `color('accent-1')` |
+| `$form-choice-background-color` | `color('base')` |
+| `$form-choice-background-color-checked` | `color('accent-1')` |
 | `$form-choice-color` | `color('base')`, the color of the mark |
 | `$form-choice-radius-checkbox` | `radius(10, 0.125rem)` |
 | `$form-choice-size-mark-checkbox` | `0.75em` |
@@ -454,8 +468,8 @@ A checkbox can also be indeterminate, which shows a minus. A radio's checked sta
 | `$form-choice-width-focus` | `$form-width-focus` |
 | `$form-choice-opacity-disabled` | `0.5` |
 | `$form-choice-width-switch` | `2.25em` |
-| `$form-choice-background-switch` | `color('accent-5')` |
-| `$form-choice-background-knob-switch` | `color('white')` |
+| `$form-choice-background-color-switch` | `color('accent-5')` |
+| `$form-choice-background-color-knob-switch` | `color('white')` |
 | `$form-choice-radius-switch` | `radius(pill, 9999px)` |
 | `$form-choice-duration-switch` | `100ms` |
 
@@ -545,7 +559,7 @@ The label is the `::before` pseudo-element and the arrow is the `::after` one, s
 
 | Variable | Default |
 |---|---|
-| `$tooltip-background` | `color-mix(in srgb, color('contrast') 80%, transparent)`, so the page shows through a little |
+| `$tooltip-background-color` | `color-mix(in srgb, color('contrast') 80%, transparent)`, so the page shows through a little |
 | `$tooltip-color` | `color('base')` |
 | `$tooltip-radius` | `radius(20, 0.25rem)` |
 | `$tooltip-padding` | `spacing(20, 0.5rem) spacing(30, 1rem)` |
@@ -580,7 +594,7 @@ A popover doesn't trap focus and doesn't make the page behind it inert, which a 
 
 | Variable | Default |
 |---|---|
-| `$modal-background` | `color('base')` |
+| `$modal-background-color` | `color('base')` |
 | `$modal-color` | `color('contrast')` |
 | `$modal-radius` | `radius(30, 0.5rem)` |
 | `$modal-shadow` | `none` |
@@ -588,7 +602,7 @@ A popover doesn't trap focus and doesn't make the page behind it inert, which a 
 | `$modal-padding` | `spacing(40, 1.5rem)` |
 | `$modal-gap` | `spacing(20, 0.5rem)` |
 | `$modal-spacing-title` | `spacing(40, 1.5rem)` |
-| `$modal-background-backdrop` | `rgb(0 0 0 / 0.5)` |
+| `$modal-background-color-backdrop` | `rgb(0 0 0 / 0.5)` |
 | `$modal-size-close` | `1.5rem` |
 | `$modal-color-close` | `$modal-color` |
 | `$modal-color-close-hover` | `color('accent-1')` |
