@@ -6,7 +6,7 @@
 /// Any CSS color value. The default reads the contrast color from theme.json.
 ///
 /// @type Color|String
-$button-background: color('contrast') !default;
+$button-background-color: color('contrast') !default;
 
 /// Text color of a button at rest.
 ///
@@ -16,7 +16,7 @@ $button-color: color('base') !default;
 /// Background color of a button on hover and focus.
 ///
 /// @type Color|String
-$button-background-hover: color('accent-1') !default;
+$button-background-color-hover: color('accent-1') !default;
 
 /// Text color of a button on hover and focus.
 ///
@@ -51,17 +51,17 @@ $button-transition-duration: 150ms !default;
 /// Background color of an outline button at rest.
 ///
 /// @type Color|String
-$button-background-outline: transparent !default;
+$button-background-color-outline: transparent !default;
 
-/// Border color of an outline button at rest. Follows $button-background.
+/// Border color of an outline button at rest. Follows $button-background-color.
 ///
 /// @type Color|String
-$button-border-color-outline: $button-background !default;
+$button-border-color-outline: $button-background-color !default;
 
-/// Text color of an outline button at rest. Follows $button-background.
+/// Text color of an outline button at rest. Follows $button-background-color.
 ///
 /// @type Color|String
-$button-color-outline: $button-background !default;
+$button-color-outline: $button-background-color !default;
 
 /// Border width of an outline button.
 ///
@@ -70,14 +70,14 @@ $button-border-width-outline: 1px !default;
 
 /// Base button look.
 ///
-/// Colors come from $button-background, $button-color and their hover
+/// Colors come from $button-background-color, $button-color and their hover
 /// counterparts. Font family, size and line height are inherited, so the
 /// button follows the surrounding text.
 @mixin button {
 	appearance: none;
 	display: inline-block;
 	border: 0;
-	background-color: $button-background;
+	background-color: $button-background-color;
 	color: $button-color;
 	text-align: center;
 	text-decoration: none;
@@ -95,7 +95,7 @@ $button-border-width-outline: 1px !default;
 
 	&:hover,
 	&:focus {
-		background-color: $button-background-hover;
+		background-color: $button-background-color-hover;
 		color: $button-color-hover;
 	}
 }
@@ -132,13 +132,13 @@ $button-selectors: (
 	@include button;
 
 	border: $button-border-width-outline solid $button-border-color-outline;
-	background-color: $button-background-outline;
+	background-color: $button-background-color-outline;
 	color: $button-color-outline;
 
 	&:hover,
 	&:focus {
-		border-color: $button-background-hover;
-		background-color: $button-background-hover;
+		border-color: $button-background-color-hover;
+		background-color: $button-background-color-hover;
 		color: $button-color-hover;
 	}
 }
