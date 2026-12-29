@@ -1,7 +1,8 @@
 {
 	"name": "wp-block-sass-utilities",
-	"version": "0.2.3",
+	"version": "0.3.0",
 	"description": "Sass functions, mixins and components for WordPress block themes, built on theme.json presets.",
+	"license": "AGPL-3.0-or-later",
 	"sass": "config/index.scss",
 	"style": "config/index.scss",
 	"files": [

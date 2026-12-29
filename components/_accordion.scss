@@ -1,0 +1,99 @@
+// components/_accordion.scss
+@use '../config/functions' as *;
+@use 'icon' as *;
+
+// Accordion.
+//
+// Markup: a native details element with a summary, and the content in one
+// element after it. It needs no JavaScript.
+//
+//   <details>
+//     <summary>Question</summary>
+//     <div>Answer</div>
+//   </details>
+//
+// The summary shows a plus when closed and a minus when open.
+
+/// Width of the line below each item.
+///
+/// @type Number
+$accordion-border-width: 1px !default;
+
+/// Color of the line below each item.
+///
+/// Any CSS color value. The default reads the contrast color from theme.json.
+///
+/// @type Color|String
+$accordion-border-color: color('contrast') !default;
+
+/// Padding of the summary, vertical then horizontal.
+///
+/// @type String
+$accordion-padding-summary: spacing(30, 1rem) spacing(40, 1.5rem) !default;
+
+/// Font weight of the summary.
+///
+/// @type Number|String
+$accordion-font-weight-summary: 600 !default;
+
+/// Text color of the summary on hover and focus.
+///
+/// Any CSS color value. The default reads the accent color from theme.json.
+///
+/// @type Color|String
+$accordion-color-summary-hover: color('accent-1') !default;
+
+/// Gap between the summary text and its plus or minus.
+///
+/// @type Number|String
+$accordion-gap: spacing(20, 0.5rem) !default;
+
+/// Padding of the content, vertical then horizontal.
+///
+/// @type String
+$accordion-padding-content: spacing(30, 1rem) spacing(40, 1.5rem) !default;
+
+/// Accordion item look.
+///
+/// Applied below to details. It styles the summary, the plus and minus, and
+/// the content that follows the summary. Selectors inside use :where(), so
+/// they have no specificity.
+@mixin accordion {
+	border-bottom: $accordion-border-width solid $accordion-border-color;
+
+	> :where(summary) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: $accordion-gap;
+		padding: $accordion-padding-summary;
+		font-weight: $accordion-font-weight-summary;
+		list-style: none;
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			@include icon-plus;
+			content: '';
+		}
+
+		&:where(:hover, :focus) {
+			color: $accordion-color-summary-hover;
+		}
+	}
+
+	&:where([open]) > :where(summary)::after {
+		@include icon-minus;
+	}
+
+	> :where(:not(summary)) {
+		padding: $accordion-padding-content;
+	}
+}
+
+:where(details) {
+	@include accordion;
+}

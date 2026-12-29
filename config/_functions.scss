@@ -8,6 +8,7 @@
 /// @type List
 $preset-types: (
 	'aspect-ratio',
+	'border-radius',
 	'color',
 	'duotone',
 	'font-family',
@@ -146,18 +147,68 @@ $slug-digits: ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
 /// Line heights are not a WordPress preset type, so this reads them from
 /// settings.custom.line-height.
 ///
+/// A theme that doesn't define the line height gets nothing, so a fallback
+/// value can be passed. It is used when the custom property doesn't exist.
+///
 /// @param {String} $slug Line height slug, e.g. base, 3x.
-/// @return {String} CSS var() reference.
-@function line-height($slug) {
-	@return custom('line-height', wp-slug($slug));
+/// @param {Number|String|null} $fallback [null] Value used when the line height isn't defined.
+/// @return {String} CSS var() reference, with the fallback when one is given.
+///
+/// @example scss
+///   line-height: line-height('small', 1.2);
+@function line-height($slug, $fallback: null) {
+	$reference: custom('line-height', wp-slug($slug));
+
+	@if $fallback {
+		$reference: var(--wp--custom--line-height--#{wp-slug($slug)}, #{$fallback});
+	}
+
+	@return $reference;
 }
 
 /// Returns a reference to a theme.json spacing size.
 ///
+/// A theme that doesn't define the size gets nothing, so a fallback value can
+/// be passed. It is used when the custom property doesn't exist.
+///
 /// @param {String|Number} $step Spacing slug, e.g. 30, 40.
-/// @return {String} CSS var() reference.
-@function spacing($step) {
-	@return preset('spacing', $step);
+/// @param {Number|String|null} $fallback [null] Value used when the size isn't defined.
+/// @return {String} CSS var() reference, with the fallback when one is given.
+///
+/// @example scss
+///   spacing(10);          /// var(--wp--preset--spacing--10)
+///   spacing(10, 0.25rem); /// var(--wp--preset--spacing--10, 0.25rem)
+@function spacing($step, $fallback: null) {
+	$reference: preset('spacing', $step);
+
+	@if $fallback {
+		$reference: var(--wp--preset--spacing--#{wp-slug($step)}, #{$fallback});
+	}
+
+	@return $reference;
+}
+
+/// Returns a reference to a theme.json border radius size.
+///
+/// Radius sizes come from settings.border.radiusSizes. A theme that doesn't
+/// define the size gets nothing, so a fallback value can be passed. It is
+/// used when the custom property doesn't exist.
+///
+/// @param {String|Number} $slug Radius size slug, e.g. 10, 20, 30.
+/// @param {Number|String|null} $fallback [null] Value used when the size isn't defined.
+/// @return {String} CSS var() reference, with the fallback when one is given.
+///
+/// @example scss
+///   radius(20);          /// var(--wp--preset--border-radius--20)
+///   radius(20, 0.25rem); /// var(--wp--preset--border-radius--20, 0.25rem)
+@function radius($slug, $fallback: null) {
+	$reference: preset('border-radius', $slug);
+
+	@if $fallback {
+		$reference: var(--wp--preset--border-radius--#{wp-slug($slug)}, #{$fallback});
+	}
+
+	@return $reference;
 }
 
 /// Returns the container width at which a grid of the given columns fits.

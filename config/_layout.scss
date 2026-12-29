@@ -3,7 +3,6 @@
 @use 'sass:math';
 @use 'sass:meta';
 @use 'breakpoints' as *;
-@use 'grid' as *;
 
 /// Resolves a breakpoint to a width.
 ///
@@ -56,46 +55,6 @@
 	@media #{$media} and (width > -breakpoint-value($from)) and (width <= -breakpoint-value($to)) {
 		@content;
 	}
-}
-
-/// Fluid, container-based grid with a maximum number of columns.
-///
-/// Columns are at least $min-col wide and never more than $columns, so the
-/// number shown depends on the width of the container, not the viewport.
-/// Without a $min-col, the width for that number of columns comes from
-/// $grid-min-cols, and $grid-min-col when it is not listed there.
-/// The values are set as custom properties, so a modifier class can change
-/// them, for example `.columns-2 { --columns: 2; }`.
-///
-/// @param {Number} $columns [$grid-columns] Maximum number of columns.
-/// @param {Number} $min-col [null] Minimum column width.
-/// @param {Number|String} $gap [$grid-gap] Gap between columns.
-@mixin auto-grid($columns: $grid-columns, $min-col: null, $gap: $grid-gap) {
-	@if not $min-col {
-		@if map.has-key($grid-min-cols, $columns) {
-			$min-col: map.get($grid-min-cols, $columns);
-		} @else {
-			$min-col: $grid-min-col;
-		}
-	}
-
-	--columns: #{$columns};
-	--min-col: #{$min-col};
-	--gap: #{$gap};
-
-	display: grid;
-	gap: var(--gap);
-	container-type: inline-size;
-	grid-template-columns: repeat(
-		auto-fill,
-		minmax(
-			max(
-				min(var(--min-col), 100%),
-				calc((100% - var(--gap) * (var(--columns) - 1)) / var(--columns))
-			),
-			1fr
-		)
-	);
 }
 
 /// Stretches an element to the full width of the viewport.

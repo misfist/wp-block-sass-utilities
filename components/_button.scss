@@ -1,29 +1,37 @@
 // components/_button.scss
 @use '../config/functions' as *;
-@use '../config/tokens' as *;
 
-/// Background color slug of a button at rest.
+/// Background color of a button at rest.
 ///
-/// The text color comes from $color-pairs, so a slug used here needs an entry
-/// there.
+/// Any CSS color value. The default reads the contrast color from theme.json.
 ///
-/// @type String
-$button-background: 'contrast' !default;
+/// @type Color|String
+$button-background: color('contrast') !default;
 
-/// Background color slug of a button on hover and focus.
+/// Text color of a button at rest.
 ///
-/// @type String
-$button-hover-background: 'accent-1' !default;
+/// @type Color|String
+$button-color: color('base') !default;
+
+/// Background color of a button on hover and focus.
+///
+/// @type Color|String
+$button-background-hover: color('accent-1') !default;
+
+/// Text color of a button on hover and focus.
+///
+/// @type Color|String
+$button-color-hover: color('base') !default;
 
 /// Corner radius of a button.
 ///
 /// @type Number|String
-$button-radius: 9999px !default;
+$button-radius: radius(pill, 9999px) !default;
 
 /// Padding of a button, vertical then horizontal.
 ///
 /// @type String
-$button-padding: spacing(20) spacing(40) !default;
+$button-padding: spacing(20, 0.5rem) spacing(40, 1.5rem) !default;
 
 /// Text transform of a button label.
 ///
@@ -40,17 +48,37 @@ $button-letter-spacing: normal !default;
 /// @type Number
 $button-transition-duration: 150ms !default;
 
+/// Background color of an outline button at rest.
+///
+/// @type Color|String
+$button-background-outline: transparent !default;
+
+/// Border color of an outline button at rest. Follows $button-background.
+///
+/// @type Color|String
+$button-border-color-outline: $button-background !default;
+
+/// Text color of an outline button at rest. Follows $button-background.
+///
+/// @type Color|String
+$button-color-outline: $button-background !default;
+
+/// Border width of an outline button.
+///
+/// @type Number
+$button-border-width-outline: 1px !default;
+
 /// Base button look.
 ///
-/// Colors come from $button-background, $button-hover-background and the
-/// text colors paired with them in $color-pairs. Font family, size and line
-/// height are inherited, so the button follows the surrounding text.
+/// Colors come from $button-background, $button-color and their hover
+/// counterparts. Font family, size and line height are inherited, so the
+/// button follows the surrounding text.
 @mixin button {
 	appearance: none;
 	display: inline-block;
 	border: 0;
-	background-color: color($button-background);
-	color: color(pair($button-background));
+	background-color: $button-background;
+	color: $button-color;
 	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
@@ -67,7 +95,63 @@ $button-transition-duration: 150ms !default;
 
 	&:hover,
 	&:focus {
-		background-color: color($button-hover-background);
-		color: color(pair($button-hover-background));
+		background-color: $button-background-hover;
+		color: $button-color-hover;
+	}
+}
+
+/// Selectors of every base element that gets the button look.
+///
+/// @type List
+$button-selectors: (
+	'button',
+	'input[type="submit"]',
+	'input[type="button"]',
+	'input[type="reset"]'
+) !default;
+
+:where(#{$button-selectors}) {
+	@include button;
+}
+
+// Text color sits outside :where() so a theme's link color can't override it.
+#{$button-selectors} {
+	color: $button-color;
+
+	&:hover,
+	&:focus {
+		color: $button-color-hover;
+	}
+}
+
+/// Outline button look.
+///
+/// The base button look with a border and a different background and text
+/// color. On hover and focus it fills like a solid button.
+@mixin button-outline {
+	@include button;
+
+	border: $button-border-width-outline solid $button-border-color-outline;
+	background-color: $button-background-outline;
+	color: $button-color-outline;
+
+	&:hover,
+	&:focus {
+		border-color: $button-background-hover;
+		background-color: $button-background-hover;
+		color: $button-color-hover;
+	}
+}
+
+:where(.button-outline) {
+	@include button-outline;
+}
+
+.button-outline {
+	color: $button-color-outline;
+
+	&:hover,
+	&:focus {
+		color: $button-color-hover;
 	}
 }

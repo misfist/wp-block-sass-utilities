@@ -51,3 +51,107 @@ $grid-container: grid-width($grid-columns, $grid-min-col, $grid-gap-max) !defaul
 ///
 /// @type String
 $fluid-padding: clamp(1.5rem, 1rem + 3.4375vw, 4rem) !default;
+
+/// Fluid, container-based grid with a maximum number of columns.
+///
+/// Columns are at least $min-col wide and never more than $columns, so the
+/// number shown depends on the width of the container, not the viewport.
+/// Without a $min-col, the width for that number of columns comes from
+/// $grid-min-cols, and $grid-min-col when it is not listed there.
+/// The values are set as custom properties, so a modifier class can change
+/// them, for example `.columns-2 { --columns: 2; }`.
+///
+/// @param {Number} $columns [$grid-columns] Maximum number of columns.
+/// @param {Number} $min-col [null] Minimum column width.
+/// @param {Number|String} $gap [$grid-gap] Gap between columns.
+@mixin auto-grid($columns: $grid-columns, $min-col: null, $gap: $grid-gap) {
+	@if not $min-col {
+		@if map.has-key($grid-min-cols, $columns) {
+			$min-col: map.get($grid-min-cols, $columns);
+		} @else {
+			$min-col: $grid-min-col;
+		}
+	}
+
+	--columns: #{$columns};
+	--min-col: #{$min-col};
+	--gap: #{$gap};
+
+	display: grid;
+	gap: var(--gap);
+	container-type: inline-size;
+	grid-template-columns: repeat(
+		auto-fill,
+		minmax(
+			max(
+				min(var(--min-col), 100%),
+				calc((100% - var(--gap) * (var(--columns) - 1)) / var(--columns))
+			),
+			1fr
+		)
+	);
+}
+
+/// Makes an element in an auto-grid span columns, rows or both.
+///
+/// A row span is plain `grid-row: span N`. A column span applies only once
+/// the grid's container is wide enough for that many columns, because a span
+/// wider than the grid adds extra columns and breaks the layout. The grid sets
+/// `container-type`, so the element can query its width. Container queries
+/// can't use var(), so the width is calculated here from $min-col and $gap,
+/// which should match the grid's.
+///
+/// @param {Number} $columns [null] Number of columns to span.
+/// @param {Number} $rows [null] Number of rows to span.
+/// @param {Number} $min-col [$grid-min-col] Minimum column width of the grid.
+/// @param {Number} $gap [$grid-gap-max] Largest gap between columns of the grid.
+///
+/// @example scss
+///   .feature {
+///     @include grid-span($columns: 2, $rows: 2);
+///   }
+@mixin grid-span($columns: null, $rows: null, $min-col: $grid-min-col, $gap: $grid-gap-max) {
+	@if $rows {
+		grid-row: span $rows;
+	}
+
+	@if $columns {
+		@container (min-width: #{grid-width($columns, $min-col, $gap)}) {
+			grid-column: span $columns;
+		}
+	}
+}
+
+/// Emits the span classes for an auto-grid.
+///
+/// `.span-col-all` takes the full width, and `.span-col-N` and `.span-row-N`
+/// span N columns and rows, for N from 2 up to $max. Call it once, from the
+/// theme's stylesheet.
+///
+/// @param {Number} $max [$grid-columns] Largest span to emit.
+///
+/// @example scss
+///   @include grid-span-classes;
+///   @include grid-span-classes(4); /// Up to .span-col-4 and .span-row-4.
+@mixin grid-span-classes($max: $grid-columns) {
+	.span-col-all {
+		grid-column: 1 / -1;
+	}
+
+	@for $count from 2 through $max {
+		.span-col-#{$count} {
+			@include grid-span($columns: $count);
+		}
+
+		.span-row-#{$count} {
+			@include grid-span($rows: $count);
+		}
+	}
+}
+
+// Emitted when the grid is loaded, so the span classes always exist.
+@include grid-span-classes;
+
+:where(.grid) {
+	@include auto-grid;
+}
