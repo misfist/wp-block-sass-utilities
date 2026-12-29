@@ -4,6 +4,8 @@ Sass utilities for WordPress block themes: functions, mixins and variables. Ever
 
 It's one part of a theme's SCSS, not the whole of it. The utilities live in `config/`. Ready-made components live separately in `components/`: button, card, menu, form, list, icon, accordion, tooltip and modal. Each one styles base elements or classes when it's loaded, and exposes its mixins for any other selector. A theme loads them only if it wants them.
 
+A demo of every component is in [`docs/`](docs/). Open [`docs/index.html`](docs/index.html) in a browser to see them. The styles come from [`docs/demo.scss`](docs/demo.scss), and the values from [`docs/theme-vars.css`](docs/theme-vars.css).
+
 ## What's In It
 
 ### Utilities (`config/`)
