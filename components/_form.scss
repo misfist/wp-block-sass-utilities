@@ -1,0 +1,252 @@
+// components/_form.scss
+@use '../config/functions' as *;
+@use 'icon' as *;
+
+// Base form styles.
+//
+// Unlike the other components, this module emits CSS when it is loaded. It
+// is not forwarded from components/index.scss, so a theme loads it only by
+// its own path:
+//
+//   @use 'wp-block-sass-utilities/components/form' with (
+//     $form-font-size-field: 'larger'
+//   );
+//
+// Every selector is wrapped in :where(), which gives it no specificity. A
+// theme or a plugin can override any rule with a plain selector.
+
+/// Font family of fields and their placeholders.
+///
+/// Any CSS value. The defaults for the font, size and line height read
+/// theme.json, and follow the slugs used by block-starter.
+///
+/// @type String
+$form-font-family-field: font('body') !default;
+
+/// Font size of fields.
+///
+/// @type Number|String
+$form-font-size-field: font-size('normal') !default;
+
+/// Line height of fields. The default reads settings.custom.line-height.
+///
+/// @type Number|String
+$form-line-height-field: line-height('normal') !default;
+
+/// Font weight of fields.
+///
+/// @type Number|String
+$form-font-weight-field: normal !default;
+
+/// Background color of fields.
+///
+/// @type Color|String
+$form-background-field: color('base') !default;
+
+/// Text color of fields and their placeholders.
+///
+/// @type Color|String
+$form-color-field: color('contrast') !default;
+
+/// Border width of fields.
+///
+/// @type Number
+$form-border-width-field: 1px !default;
+
+/// Border color of fields.
+///
+/// @type Color|String
+$form-border-color-field: color('contrast') !default;
+
+/// Corner radius of fields.
+///
+/// @type Number|String
+$form-radius-field: radius(20, 0.25rem) !default;
+
+/// Padding of fields, vertical then horizontal.
+///
+/// @type String
+$form-padding-field: spacing(20, 0.5rem) spacing(30, 1rem) !default;
+
+/// Color of the border and outline of a focused field.
+///
+/// @type Color|String
+$form-color-focus: color('accent-1') !default;
+
+/// Width of the outline of a focused field.
+///
+/// @type Number
+$form-width-focus: 2px !default;
+
+/// Minimum width of a field that sizes itself to its value, such as a number
+/// field.
+///
+/// An empty field of that kind would collapse, so it needs a minimum width.
+/// The box is border-box, so the padding and border count toward it.
+///
+/// @type Number|String
+$form-min-width: 5em !default;
+
+/// Arrow of a select, as a url() of an SVG.
+///
+/// A select can't have a pseudo-element, so the arrow is a background image.
+/// The default is the chevron icon, whose stroke is black. A theme that needs
+/// another color passes its own SVG.
+///
+/// @type String
+$form-arrow-select: $icon-chevron !default;
+
+/// Width and height of the select arrow.
+///
+/// @type Number
+$form-size-arrow-select: 1em !default;
+
+/// Distance of the select arrow from the end edge of the select.
+///
+/// @type Number|String
+$form-offset-arrow-select: spacing(30, 1rem) !default;
+
+/// Opacity of placeholder text.
+///
+/// @type Number
+$form-opacity-placeholder: 0.6 !default;
+
+/// Font family of labels.
+///
+/// @type String
+$form-font-family-label: font('body') !default;
+
+/// Font size of labels.
+///
+/// @type Number|String
+$form-font-size-label: font-size('normal') !default;
+
+/// Line height of labels. The default reads settings.custom.line-height.
+///
+/// @type Number|String
+$form-line-height-label: line-height('normal') !default;
+
+/// Font weight of labels.
+///
+/// @type Number|String
+$form-font-weight-label: 600 !default;
+
+/// Text color of labels.
+///
+/// @type Color|String
+$form-color-label: color('contrast') !default;
+
+/// Space between a label and the field below it.
+///
+/// @type String
+$form-spacing-label: spacing(20, 0.5rem) !default;
+
+/// Selectors of every field type that gets the base look.
+///
+/// Types left out, such as checkbox, radio, file, range and color, have a
+/// different shape and are not covered here.
+///
+/// @type List
+$form-selectors-field: (
+	'input:not([type])',
+	'input[type="text"]',
+	'input[type="email"]',
+	'input[type="tel"]',
+	'input[type="url"]',
+	'input[type="password"]',
+	'input[type="search"]',
+	'input[type="number"]',
+	'textarea',
+	'select'
+) !default;
+
+/// Base field look: type, box, placeholder and focus.
+///
+/// Applied below to every selector in $form-selectors-field. A theme can
+/// include it on other selectors, such as a third-party widget that replaces
+/// a native field.
+@mixin form-field {
+	box-sizing: border-box;
+	width: 100%;
+	font-family: $form-font-family-field;
+	font-size: $form-font-size-field;
+	font-weight: $form-font-weight-field;
+	line-height: $form-line-height-field;
+	padding: $form-padding-field;
+	border: $form-border-width-field solid $form-border-color-field;
+	border-radius: $form-radius-field;
+	background-color: $form-background-field;
+	color: $form-color-field;
+
+	&::placeholder {
+		font-family: $form-font-family-field;
+		font-size: $form-font-size-field;
+		line-height: $form-line-height-field;
+		color: $form-color-field;
+		opacity: $form-opacity-placeholder;
+	}
+
+	&:focus {
+		border-color: $form-color-focus;
+		outline: $form-width-focus solid $form-color-focus;
+		outline-offset: 0;
+	}
+}
+
+/// Base label look: type, color and the space below it.
+///
+/// Applied below to label elements.
+@mixin form-label {
+	display: block;
+	margin-bottom: $form-spacing-label;
+	font-family: $form-font-family-label;
+	font-size: $form-font-size-label;
+	font-weight: $form-font-weight-label;
+	line-height: $form-line-height-label;
+	color: $form-color-label;
+}
+
+/// Field that sizes itself to its value, with a minimum width.
+///
+/// Applied below to number inputs, after the base field look. A browser
+/// without field-sizing ignores it and shows the normal width.
+@mixin form-field-sizing {
+	width: auto;
+	field-sizing: content;
+	min-width: $form-min-width;
+}
+
+:where(#{$form-selectors-field}) {
+	@include form-field;
+}
+
+/// Select look, on top of the base field look.
+///
+/// The browser's own select ignores padding and line height, so it comes out
+/// a different height from the other fields. Removing its appearance gives it
+/// the same box, and the arrow is drawn as a background image. The text gets
+/// extra padding at the end so it stays clear of the arrow.
+@mixin form-select {
+	appearance: none;
+	padding-inline-end: calc(#{$form-offset-arrow-select} * 2 + #{$form-size-arrow-select});
+	background-image: $form-arrow-select;
+	background-repeat: no-repeat;
+	background-position: right $form-offset-arrow-select center;
+	background-size: $form-size-arrow-select;
+
+	&:dir(rtl) {
+		background-position: left $form-offset-arrow-select center;
+	}
+}
+
+:where(input[type='number']) {
+	@include form-field-sizing;
+}
+
+:where(select) {
+	@include form-select;
+}
+
+:where(label) {
+	@include form-label;
+}

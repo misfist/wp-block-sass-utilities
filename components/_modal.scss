@@ -1,0 +1,240 @@
+// components/_modal.scss
+@use '../config/functions' as *;
+@use 'icon' as *;
+
+// Modal.
+//
+// Markup: an element with the popover attribute, opened by a button that
+// points at it with popovertarget. A click outside the modal and the Esc key
+// close it, and a button with popovertargetaction="hide" closes it too. None
+// of it needs JavaScript. The parts inside use the same names as the card.
+//
+//   <button popovertarget="my-modal">Open</button>
+//
+//   <div id="my-modal" popover>
+//     <div class="modal-body">
+//       <h2 class="modal-title">Title</h2>
+//       <p>Content</p>
+//       <div class="modal-actions">
+//         <button popovertarget="my-modal" popovertargetaction="hide">Close</button>
+//       </div>
+//     </div>
+//   </div>
+//
+// A popover doesn't trap focus or make the page behind it inert. The
+// previous dialog version, which does, is kept in comments at the bottom of
+// this file.
+
+/// Background color of the modal.
+///
+/// Any CSS color value. The default reads the base color from theme.json.
+///
+/// @type Color|String
+$modal-background: color('base') !default;
+
+/// Text color of the modal.
+///
+/// @type Color|String
+$modal-color: color('contrast') !default;
+
+/// Corner radius of the modal.
+///
+/// The default reads a radius size from theme.json, and falls back to 0.5rem
+/// when the theme doesn't define it.
+///
+/// @type Number|String
+$modal-radius: radius(30, 0.5rem) !default;
+
+/// Box shadow of the modal.
+///
+/// @type String
+$modal-shadow: none !default;
+
+/// Width of the modal, up to the width of the screen.
+///
+/// @type Number|String
+$modal-max-width: 32rem !default;
+
+/// Padding of the modal body.
+///
+/// @type Number|String
+$modal-padding: spacing(40, 1.5rem) !default;
+
+/// Gap between items inside the modal body and the actions row.
+///
+/// @type Number|String
+$modal-gap: spacing(20, 0.5rem) !default;
+
+/// Space below the modal title.
+///
+/// @type Number|String
+$modal-spacing-title: spacing(40, 1.5rem) !default;
+
+/// Color of the page behind the modal.
+///
+/// @type Color|String
+$modal-background-backdrop: rgb(0 0 0 / 0.5) !default;
+
+/// Width and height of the close button.
+///
+/// @type Number
+$modal-size-close: 1.5rem !default;
+
+/// Color of the close button.
+///
+/// @type Color|String
+$modal-color-close: $modal-color !default;
+
+/// Color of the close button on hover and focus.
+///
+/// Any CSS color value. The default reads the accent color from theme.json.
+///
+/// @type Color|String
+$modal-color-close-hover: color('accent-1') !default;
+
+/// Distance of the close button from the top and the end corner of the modal.
+///
+/// @type Number|String
+$modal-offset-close: spacing(30, 1rem) !default;
+
+/// Base modal look.
+///
+/// Applied below to [popover]. The browser centers a popover and shows it in
+/// the top layer. The flex layout applies only while the popover is open, so
+/// a closed one stays hidden.
+@mixin modal {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: min(#{$modal-max-width}, calc(100% - 2rem));
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: $modal-radius;
+	background-color: $modal-background;
+	color: $modal-color;
+	box-shadow: $modal-shadow;
+
+	&:where(:popover-open) {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&::backdrop {
+		background: $modal-background-backdrop;
+	}
+}
+
+/// Modal heading.
+@mixin modal-title {
+	margin-bottom: $modal-spacing-title;
+	font-weight: 700;
+}
+
+/// Modal content area.
+@mixin modal-body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: $modal-gap;
+	padding: $modal-padding;
+}
+
+/// Modal button row, aligned to the end.
+@mixin modal-actions {
+	display: flex;
+	margin-top: auto;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: flex-end;
+	gap: $modal-gap;
+}
+
+/// Close button in the corner of the modal.
+///
+/// A button drawn as the close icon, in the top end corner, so it flips in
+/// right-to-left languages. It closes the modal with popovertargetaction="hide".
+/// The modal is positioned, so the button positions against it.
+@mixin modal-close {
+	@include icon-close;
+	position: absolute;
+	inset-block-start: $modal-offset-close;
+	inset-inline-end: $modal-offset-close;
+	width: $modal-size-close;
+	height: $modal-size-close;
+	padding: 0;
+	border: 0;
+	background-color: $modal-color-close;
+	cursor: pointer;
+
+	&:hover,
+	&:focus {
+		background-color: $modal-color-close-hover;
+	}
+}
+
+:where([popover]) {
+	@include modal;
+}
+
+:where(.modal-title) {
+	@include modal-title;
+}
+
+:where(.modal-body) {
+	@include modal-body;
+}
+
+:where(.modal-actions) {
+	@include modal-actions;
+}
+
+:where(.modal-close) {
+	@include modal-close;
+}
+
+// -----------------------------------------------------------------------------
+// Previous version, for a native dialog element. Kept to compare or revert.
+//
+// Markup: a native dialog element, opened as a modal with showModal() from
+// JavaScript. The package styles it and doesn't supply the JavaScript.
+//
+//   <dialog>
+//     <div class="modal-body">
+//       <h2 class="modal-title">Title</h2>
+//       <p>Content</p>
+//       <div class="modal-actions">...</div>
+//     </div>
+//   </dialog>
+//
+// /// Base modal look.
+// ///
+// /// Applied below to dialog. The layout applies only while the dialog is open,
+// /// so a closed one stays hidden.
+// @mixin modal {
+// 	box-sizing: border-box;
+// 	width: 100%;
+// 	max-width: min(#{$modal-max-width}, calc(100% - 2rem));
+// 	padding: 0;
+// 	overflow: hidden;
+// 	border: 0;
+// 	border-radius: $modal-radius;
+// 	background-color: $modal-background;
+// 	color: $modal-color;
+// 	box-shadow: $modal-shadow;
+//
+// 	&:where([open]) {
+// 		display: flex;
+// 		flex-direction: column;
+// 	}
+//
+// 	&::backdrop {
+// 		background: $modal-background-backdrop;
+// 	}
+// }
+//
+// :where(dialog) {
+// 	@include modal;
+// }
+//
+// The modal-title, modal-body and modal-actions mixins and rules above are
+// the same for both versions.

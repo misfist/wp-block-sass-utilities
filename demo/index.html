@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>wp-block-sass-utilities demo</title>
+
+	<!-- Stand-in for the custom properties WordPress generates from theme.json. -->
+	<link rel="stylesheet" href="theme-vars.css">
+
+	<!-- The output of demo.scss. -->
+	<link rel="stylesheet" href="demo.css">
+
+</head>
+<body>
+<main>
+
+	<h1>wp-block-sass-utilities</h1>
+	<p>Every component, with the markup from the README. The values come from <code>theme-vars.css</code>.</p>
+	<!-- 
+	<nav aria-label="Components">
+		<ul class="menu menu-horizontal">
+			<li><a href="#grid">Grid</a></li>
+			<li><a href="#button">Button</a></li>
+			<li><a href="#card">Card</a></li>
+			<li><a href="#menu">Menu</a></li>
+			<li><a href="#form">Form</a></li>
+			<li><a href="#float-label">Float Label</a></li>
+			<li><a href="#form-choice">Form Choice</a></li>
+			<li><a href="#list">List</a></li>
+			<li><a href="#icon">Icon</a></li>
+			<li><a href="#accordion">Accordion</a></li>
+			<li><a href="#tooltip">Tooltip</a></li>
+			<li><a href="#modal">Modal</a></li>
+		</ul>
+	</nav> -->
+
+	<section id="grid">
+		<h2>Grid</h2>
+		<p>Columns follow the width of the container. A column span applies only once the grid is wide enough to show that many columns.</p>
+		<div class="grid">
+			<div class="card"><div class="card-body">One</div></div>
+			<div class="card"><div class="card-body">Two</div></div>
+			<div class="card"><div class="card-body">Three</div></div>
+			<div class="card span-col-2"><div class="card-body">span-col-2</div></div>
+			<div class="card"><div class="card-body">Four</div></div>
+			<div class="card span-row-2"><div class="card-body">span-row-2</div></div>
+			<div class="card"><div class="card-body">Five</div></div>
+			<div class="card"><div class="card-body">Six</div></div>
+			<div class="card span-col-3"><div class="card-body">span-col-3</div></div>
+			<div class="card span-col-all"><div class="card-body">span-col-all</div></div>
+		</div>
+	</section>
+
+	<section id="button">
+		<h2>Button</h2>
+		<div>
+			<button type="button">Button</button>
+			<input type="submit" value="Submit">
+			<input type="button" value="Input button">
+			<input type="reset" value="Reset">
+			<button type="button" class="button-outline">Outline</button>
+			<a href="#button" class="button-outline">Outline link</a>
+		</div>
+	</section>
+
+	<section id="card">
+		<h2>Card</h2>
+		<div class="grid">
+			<article class="card">
+				<div class="card-body">
+					<h3 class="card-title"><a href="#card">Card title</a></h3>
+					<p>Card content, in a body that grows to fill the card.</p>
+					<div class="card-actions">
+						<button type="button">Action</button>
+						<button type="button" class="button-outline">Other</button>
+					</div>
+				</div>
+			</article>
+			<article class="card card-side">
+				<div class="card-body">
+					<h3 class="card-title">Side card</h3>
+					<p>The body sits beside an image, on a row.</p>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section id="menu">
+		<h2>Menu</h2>
+		<div>
+			<ul class="menu menu-vertical">
+				<li><a href="#menu">Vertical</a></li>
+				<li><a href="#menu" class="active">Active item</a></li>
+				<li><a href="#menu">Another item</a></li>
+			</ul>
+			<ul class="menu menu-horizontal">
+				<li><a href="#menu">Horizontal</a></li>
+				<li><a href="#menu" class="active">Active item</a></li>
+				<li><a href="#menu">Another item</a></li>
+			</ul>
+		</div>
+	</section>
+
+	<section id="form">
+		<h2>Form</h2>
+		<form onsubmit="return false">
+			<div class="grid">
+				<div>
+					<label for="demo-text">Text</label>
+					<input type="text" id="demo-text" placeholder="Text">
+				</div>
+				<div>
+					<label for="demo-email">Email</label>
+					<input type="email" id="demo-email" placeholder="name@example.com">
+				</div>
+				<div>
+					<label for="demo-tel">Telephone</label>
+					<input type="tel" id="demo-tel" placeholder="Telephone">
+				</div>
+				<div>
+					<label for="demo-url">URL</label>
+					<input type="url" id="demo-url" placeholder="https://">
+				</div>
+				<div>
+					<label for="demo-password">Password</label>
+					<input type="password" id="demo-password" placeholder="Password">
+				</div>
+				<div>
+					<label for="demo-search">Search</label>
+					<input type="search" id="demo-search" placeholder="Search">
+				</div>
+				<div>
+					<label for="demo-number">Number</label>
+					<input type="number" id="demo-number" value="1" min="1">
+				</div>
+				<div>
+					<label for="demo-select">Select</label>
+					<select id="demo-select">
+						<option>Option one</option>
+						<option>Option two</option>
+						<option>Option three</option>
+					</select>
+				</div>
+				<div class="span-col-all">
+					<label for="demo-textarea">Textarea</label>
+					<textarea id="demo-textarea" rows="3" placeholder="Textarea"></textarea>
+				</div>
+			</div>
+			<p><button type="submit">Send</button></p>
+		</form>
+	</section>
+
+	<section id="float-label">
+		<h2>Form Float Label</h2>
+		<p>The label sits inside the empty field and floats up on focus or when there is a value. The field needs a non-empty placeholder.</p>
+		<form onsubmit="return false">
+			<div class="grid">
+				<label>
+					<span>Name</span>
+					<input type="text" placeholder="Name">
+				</label>
+				<label>
+					<span>Email</span>
+					<input type="email" placeholder="Email">
+				</label>
+				<div class="form-float-label">
+					<label for="demo-float-wrapper">Wrapper class</label>
+					<input type="text" id="demo-float-wrapper" placeholder="Wrapper class">
+				</div>
+				<label class="span-col-all">
+					<span>Message</span>
+					<textarea rows="3" placeholder="Message"></textarea>
+				</label>
+			</div>
+		</form>
+	</section>
+
+	<section id="form-choice">
+		<h2>Form Choice</h2>
+		<p>The label wraps the input, so the text is clickable and no <code>for</code> is needed.</p>
+		<form onsubmit="return false">
+			<div class="grid">
+				<div>
+					<h3>Checkbox</h3>
+					<label><input type="checkbox"> Unchecked</label>
+					<label><input type="checkbox" checked> Checked</label>
+					<label><input type="checkbox" id="demo-indeterminate"> Indeterminate</label>
+					<label><input type="checkbox" disabled> Disabled</label>
+					<label><input type="checkbox" checked disabled> Checked and disabled</label>
+				</div>
+				<div>
+					<h3>Radio</h3>
+					<label><input type="radio" name="demo-radio"> Unchecked</label>
+					<label><input type="radio" name="demo-radio" checked> Checked</label>
+					<label><input type="radio" name="demo-radio"> Another option</label>
+					<label><input type="radio" name="demo-radio-disabled" disabled> Disabled</label>
+					<label><input type="radio" name="demo-radio-disabled-checked" checked disabled> Checked and disabled</label>
+				</div>
+				<div>
+					<h3>Switch</h3>
+					<label><input type="checkbox" role="switch"> Off</label>
+					<label><input type="checkbox" role="switch" checked> On</label>
+					<label><input type="checkbox" role="switch" disabled> Disabled</label>
+					<label><input type="checkbox" role="switch" checked disabled> On and disabled</label>
+				</div>
+			</div>
+		</form>
+		<script>
+			document.getElementById( 'demo-indeterminate' ).indeterminate = true;
+		</script>
+	</section>
+
+	<section id="list">
+		<h2>List</h2>
+		<div class="grid">
+			<div>
+				<ul>
+					<li>Unordered item</li>
+					<li>Another item
+						<ul>
+							<li>Nested item</li>
+							<li>Nested item</li>
+						</ul>
+					</li>
+					<li>Third item</li>
+				</ul>
+			</div>
+			<div>
+				<ol>
+					<li>Ordered item</li>
+					<li>Another item</li>
+					<li>Third item</li>
+				</ol>
+			</div>
+			<div>
+				<ul class="no-bullets">
+					<li>No bullets</li>
+					<li>No indent</li>
+					<li>No margin</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section id="icon">
+		<h2>Icon</h2>
+		<div>
+			<span><span class="icon-chevron" aria-hidden="true"></span> Chevron</span>
+			<span><span class="icon-plus" aria-hidden="true"></span> Plus</span>
+			<span><span class="icon-minus" aria-hidden="true"></span> Minus</span>
+			<span><span class="icon-check" aria-hidden="true"></span> Check</span>
+			<span><span class="icon-close" aria-hidden="true"></span> Close</span>
+			<span><span class="icon-hamburger" aria-hidden="true"></span> Hamburger</span>
+			<span style="font-size: var(--wp--preset--font-size--large)"><span class="icon-chevron" aria-hidden="true"></span> Follows the font size</span>
+		</div>
+	</section>
+
+	<section id="accordion">
+		<h2>Accordion</h2>
+		<details>
+			<summary>First question</summary>
+			<div>The answer to the first question.</div>
+		</details>
+		<details open>
+			<summary>Second question, open</summary>
+			<div>The answer to the second question.</div>
+		</details>
+		<details>
+			<summary>Third question</summary>
+			<div>The answer to the third question.</div>
+		</details>
+	</section>
+
+	<section id="tooltip">
+		<h2>Tooltip</h2>
+		<p>Hover or focus each one.</p>
+		<div class="demo-tooltips">
+			<button type="button" data-tooltip="Top, the default">Top</button>
+			<button type="button" data-tooltip="Bottom" data-placement="bottom">Bottom</button>
+			<button type="button" data-tooltip="Left" data-placement="left">Left</button>
+			<button type="button" data-tooltip="Right" data-placement="right">Right</button>
+			<button type="button" data-tooltip="Slides in" data-tooltip-animate>Animated</button>
+			<button type="button" data-tooltip="Slides in from below" data-placement="bottom" data-tooltip-animate>Animated bottom</button>
+		</div>
+	</section>
+
+	<section id="modal">
+		<h2>Modal</h2>
+		<p>The modal is a <code>popover</code> element. The buttons open and close it with <code>popovertarget</code>, with no JavaScript. Esc and a click outside close it too.</p>
+		<button type="button" popovertarget="demo-modal">Open modal</button>
+
+		<dialog id="demo-modal" popover>
+			<button type="button" class="modal-close" popovertarget="demo-modal" popovertargetaction="hide" aria-label="Close"></button>
+
+			<div class="modal-body">
+				<h3 class="modal-title">Modal title</h3>
+				<p>Modal content, in a popover.</p>
+				<div class="modal-actions">
+					<button type="button" class="button-outline" popovertarget="demo-modal" popovertargetaction="hide">Cancel</button>
+					<button type="button" popovertarget="demo-modal" popovertargetaction="hide">Confirm</button>
+				</div>
+			</div>
+		</dialog>
+
+		<!--
+		Previous version, for a native dialog. To compare, comment out the
+		popover markup above, and use the dialog version of the modal mixin
+		in components/_modal.scss.
+
+		<p>The package styles the <code>dialog</code>. The two buttons use a line of JavaScript, which the package doesn't provide.</p>
+		<button type="button" onclick="document.getElementById('demo-modal').showModal()">Open modal</button>
+
+		<dialog id="demo-modal">
+			<div class="modal-body">
+				<h3 class="modal-title">Modal title</h3>
+				<p>Modal content, in a native dialog.</p>
+				<div class="modal-actions">
+					<button type="button" class="button-outline" onclick="this.closest('dialog').close()">Cancel</button>
+					<button type="button" onclick="this.closest('dialog').close()">Confirm</button>
+				</div>
+			</div>
+		</dialog>
+		-->
+	</section>
+
+</main>
+</body>
+</html>

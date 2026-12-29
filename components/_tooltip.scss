@@ -1,0 +1,196 @@
+// components/_tooltip.scss
+@use '../config/functions' as *;
+
+// Tooltip.
+//
+// Markup: any element with a data-tooltip attribute holds the tooltip text.
+// The data-placement attribute sets the side: top (the default), bottom,
+// left or right. Adding data-tooltip-animate makes it slide in.
+//
+//   <button data-tooltip="Save changes" data-placement="bottom">Save</button>
+//
+// The label is the ::before pseudo-element and the arrow is the ::after one,
+// so elements that can't have pseudo-elements, such as an input, can't have a
+// tooltip. Wrap them in an element that has the attribute.
+
+/// Background color of the tooltip and its arrow.
+///
+/// Any CSS color value. The default is the accent-2 color from theme.json at
+/// 85% opacity, so the page shows through a little.
+///
+/// @type Color|String
+$tooltip-background: color-mix(in srgb, color('contrast') 80%, transparent) !default;
+
+/// Text color of the tooltip.
+///
+/// @type Color|String
+$tooltip-color: color('base') !default;
+
+/// Corner radius of the tooltip.
+///
+/// The default reads a radius size from theme.json, and falls back to 0.25rem
+/// when the theme doesn't define it.
+///
+/// @type Number|String
+$tooltip-radius: radius(20, 0.25rem) !default;
+
+/// Padding of the tooltip, vertical then horizontal.
+///
+/// @type String
+$tooltip-padding: spacing(20, 0.5rem) spacing(30, 1rem) !default;
+
+/// Font size of the tooltip.
+///
+/// @type Number|String
+$tooltip-font-size: font-size('small') !default;
+
+/// Size of the arrow, which is also the gap between the tooltip and its
+/// element.
+///
+/// A whole number of pixels, because browsers round a border width down to
+/// whole pixels, and a fractional size leaves a gap between the arrow and the
+/// label.
+///
+/// @type Number
+$tooltip-size-arrow: 5px !default;
+
+/// Stacking order of the tooltip.
+///
+/// @type Number
+$tooltip-z-index: 99 !default;
+
+/// Distance the tooltip slides when it is animated.
+///
+/// @type Number
+$tooltip-distance-animation: 0.25rem !default;
+
+/// Duration of the slide and the fade when the tooltip is animated.
+///
+/// @type Number
+$tooltip-duration-animation: 200ms !default;
+
+/// Tooltip look.
+///
+/// The text comes from the data-tooltip attribute of the element. The
+/// placement comes from its data-placement attribute, and defaults to top.
+/// It appears on hover and on keyboard focus.
+///
+/// Positions use the inset shorthand, in the order top, right, bottom, left.
+@mixin tooltip {
+	position: relative;
+
+	&::before,
+	&::after {
+		position: absolute;
+		z-index: $tooltip-z-index;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	// The label.
+	&::before {
+		inset: auto auto calc(100% + #{$tooltip-size-arrow}) 50%;
+		transform: translateX(-50%);
+		padding: $tooltip-padding;
+		border-radius: $tooltip-radius;
+		background-color: $tooltip-background;
+		color: $tooltip-color;
+		content: attr(data-tooltip);
+		font-size: $tooltip-font-size;
+		font-style: normal;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	// The arrow, a triangle drawn from a border.
+	&::after {
+		inset: auto auto 100% 50%;
+		transform: translateX(-50%);
+		border-style: solid;
+		border-width: $tooltip-size-arrow $tooltip-size-arrow 0;
+		border-color: $tooltip-background transparent transparent;
+		content: '';
+	}
+
+	&:where([data-placement='bottom'])::before {
+		inset: calc(100% + #{$tooltip-size-arrow}) auto auto 50%;
+	}
+
+	&:where([data-placement='bottom'])::after {
+		inset: 100% auto auto 50%;
+		border-width: 0 $tooltip-size-arrow $tooltip-size-arrow;
+		border-color: transparent transparent $tooltip-background;
+	}
+
+	&:where([data-placement='left'])::before {
+		inset: 50% calc(100% + #{$tooltip-size-arrow}) auto auto;
+		transform: translateY(-50%);
+	}
+
+	&:where([data-placement='left'])::after {
+		inset: 50% 100% auto auto;
+		transform: translateY(-50%);
+		border-width: $tooltip-size-arrow 0 $tooltip-size-arrow $tooltip-size-arrow;
+		border-color: transparent transparent transparent $tooltip-background;
+	}
+
+	&:where([data-placement='right'])::before {
+		inset: 50% auto auto calc(100% + #{$tooltip-size-arrow});
+		transform: translateY(-50%);
+	}
+
+	&:where([data-placement='right'])::after {
+		inset: 50% auto auto 100%;
+		transform: translateY(-50%);
+		border-width: $tooltip-size-arrow $tooltip-size-arrow $tooltip-size-arrow 0;
+		border-color: transparent $tooltip-background transparent transparent;
+	}
+
+	&:where(:hover, :focus)::before,
+	&:where(:hover, :focus)::after {
+		opacity: 1;
+	}
+}
+
+/// Slide for a tooltip.
+///
+/// Adds a short slide and a fade to the tooltip look. The tooltip starts
+/// offset away from its element and slides to its place. Applied below to
+/// elements with a data-tooltip-animate attribute.
+@mixin tooltip-animated {
+	&::before,
+	&::after {
+		translate: 0 $tooltip-distance-animation;
+		transition-property: opacity, translate;
+		transition-duration: $tooltip-duration-animation;
+		transition-timing-function: ease-out;
+	}
+
+	&:where([data-placement='bottom'])::before,
+	&:where([data-placement='bottom'])::after {
+		translate: 0 (-$tooltip-distance-animation);
+	}
+
+	&:where([data-placement='left'])::before,
+	&:where([data-placement='left'])::after {
+		translate: $tooltip-distance-animation 0;
+	}
+
+	&:where([data-placement='right'])::before,
+	&:where([data-placement='right'])::after {
+		translate: (-$tooltip-distance-animation) 0;
+	}
+
+	&:where(:hover, :focus)::before,
+	&:where(:hover, :focus)::after {
+		translate: 0 0;
+	}
+}
+
+:where([data-tooltip]) {
+	@include tooltip;
+}
+
+:where([data-tooltip][data-tooltip-animate]) {
+	@include tooltip-animated;
+}

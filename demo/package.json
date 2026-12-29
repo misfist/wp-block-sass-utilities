@@ -1,0 +1,13 @@
+{
+	"name": "wp-block-sass-utilities-demo",
+	"version": "0.3.0",
+	"description": "Demo for wp-block-sass-utilities package.",
+	"private": true,
+	"scripts": {
+		"build": "sass --style=compressed demo.scss demo.css",
+		"start": "sass --watch demo.scss demo.css"
+	},
+	"devDependencies": {
+		"sass": ">=1.33.0"
+	}
+}

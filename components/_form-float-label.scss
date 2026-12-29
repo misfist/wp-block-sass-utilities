@@ -1,0 +1,124 @@
+// components/_form-float-label.scss
+@use '../config/functions' as *;
+@use 'form' as *;
+
+// Float labels.
+//
+// The label sits inside the field when it's empty, and floats to the top when
+// the field is focused or has a value. It needs no JavaScript.
+//
+// Markup: a label that wraps a span with the text and a field. The text can
+// come before or after the field. The field needs a non-empty placeholder,
+// which is what the effect keys on, and no `for` attribute is needed.
+//
+//   <label>
+//     <span>Name</span>
+//     <input type="text" placeholder="Name">
+//   </label>
+//
+// The class .form-float-label gives the same look to any wrapper.
+//
+// Loading this module loads the form first, so these rules come after the
+// form's own label rule.
+
+/// Size of a floating label, as a share of the field's text.
+///
+/// @type Number
+$form-size-float-label: 75% !default;
+
+/// Opacity of a floating label.
+///
+/// @type Number
+$form-opacity-float-label: 75% !default;
+
+/// Opacity of a label resting inside an empty field.
+///
+/// @type Number
+$form-opacity-float-label-resting: 50% !default;
+
+/// Space before a label, in the direction the text starts. It lines the label
+/// up with the field's text, including the field's border.
+///
+/// @type Number|String
+$form-padding-inline-float-label: calc(#{spacing(30, 1rem)} + 1px) !default;
+
+/// Space above a floating label.
+///
+/// @type Number|String
+$form-padding-block-float-label: spacing(10, 0.25rem) !default;
+
+/// Space above and below a label resting inside an empty field.
+///
+/// @type Number|String
+$form-padding-block-float-label-resting: spacing(30, 0.75rem) !default;
+
+/// Padding above and below the text of a field, which makes room for the
+/// floating label.
+///
+/// @type String
+$form-padding-block-float-label-field: spacing(40, 1.125rem) spacing(10, 0.375rem) !default;
+
+/// Duration of the move between resting and floating.
+///
+/// @type Number
+$form-duration-float-label: 250ms !default;
+
+/// Selectors that get float labels.
+///
+/// A label with a span and a field, other than a checkbox, radio or range,
+/// and the .form-float-label class.
+///
+/// @type List
+$form-selectors-float-label: (
+	'label:has(> span):has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select)',
+	'.form-float-label'
+) !default;
+
+/// Float label look.
+///
+/// Applied below to the selectors in $form-selectors-float-label.
+@mixin form-float-label {
+	display: block;
+	position: relative;
+	margin-bottom: 0;
+
+	> :where(span, label) {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
+		padding-block-start: $form-padding-block-float-label;
+		padding-inline-start: $form-padding-inline-float-label;
+		opacity: $form-opacity-float-label;
+		font-size: $form-size-float-label;
+		cursor: text;
+		transition: all $form-duration-float-label;
+	}
+
+	:where(input, textarea, select) {
+		margin-block-start: 0;
+		padding-block: $form-padding-block-float-label-field;
+
+		&::placeholder {
+			opacity: 100%;
+			transition: all $form-duration-float-label;
+		}
+	}
+
+	// Resting: the field is empty and not focused. The placeholder hides and
+	// the label takes its place at full size.
+	&:where(:has(:placeholder-shown:not(:focus))) {
+		> :where(span, label) {
+			padding-block: $form-padding-block-float-label-resting;
+			opacity: $form-opacity-float-label-resting;
+			font-size: inherit;
+		}
+
+		:where(input, textarea, select)::placeholder {
+			opacity: 0;
+		}
+	}
+}
+
+:where(#{$form-selectors-float-label}) {
+	@include form-float-label;
+}

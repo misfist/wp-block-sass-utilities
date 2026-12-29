@@ -1,0 +1,118 @@
+// components/_icon.scss
+
+// Icons.
+//
+// Each icon is a small SVG embedded as a data URI, used as a mask over a
+// block that takes the text color. So an icon follows the text color and
+// scales with the font size, and the package needs no image files.
+//
+//   <span class="icon-chevron"></span>
+//
+// Icons are decorative. Hide one from assistive technology with
+// aria-hidden="true", or label the control that holds it.
+
+/// Width and height of an icon. In em, so it follows the font size.
+///
+/// @type Number
+$icon-size: 1em !default;
+
+/// Chevron, pointing down.
+///
+/// Any url() of an SVG. Only its shape counts, because it is used as a mask.
+///
+/// @type String
+$icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") !default;
+
+/// Plus.
+///
+/// @type String
+$icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M8 3v10M3 8h10'/%3E%3C/svg%3E") !default;
+
+/// Minus.
+///
+/// @type String
+$icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 8h10'/%3E%3C/svg%3E") !default;
+
+/// Check mark.
+///
+/// @type String
+$icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E") !default;
+
+/// Close, two crossing lines.
+///
+/// @type String
+$icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E") !default;
+
+/// Hamburger, three horizontal lines.
+///
+/// @type String
+$icon-hamburger: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 4h12M2 8h12M2 12h12'/%3E%3C/svg%3E") !default;
+
+/// Base icon look, with the shape given as an SVG url().
+///
+/// The other icon mixins use it. A theme can use it with its own SVG.
+///
+/// @param {String} $image The SVG, as a url().
+@mixin icon($image) {
+	display: inline-block;
+	flex-shrink: 0;
+	width: $icon-size;
+	height: $icon-size;
+	vertical-align: -0.125em;
+	background-color: currentcolor;
+	mask: $image center / contain no-repeat;
+}
+
+/// Chevron icon.
+@mixin icon-chevron {
+	@include icon($icon-chevron);
+}
+
+/// Plus icon.
+@mixin icon-plus {
+	@include icon($icon-plus);
+}
+
+/// Minus icon.
+@mixin icon-minus {
+	@include icon($icon-minus);
+}
+
+/// Check mark icon.
+@mixin icon-check {
+	@include icon($icon-check);
+}
+
+/// Close icon.
+@mixin icon-close {
+	@include icon($icon-close);
+}
+
+/// Hamburger icon.
+@mixin icon-hamburger {
+	@include icon($icon-hamburger);
+}
+
+:where(.icon-chevron) {
+	@include icon-chevron;
+}
+
+:where(.icon-plus) {
+	@include icon-plus;
+}
+
+:where(.icon-minus) {
+	@include icon-minus;
+}
+
+:where(.icon-check) {
+	@include icon-check;
+}
+
+:where(.icon-close) {
+	@include icon-close;
+}
+
+:where(.icon-hamburger) {
+	@include icon-hamburger;
+}

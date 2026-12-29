@@ -1,0 +1,62 @@
+/**
+ * Stand-in for the custom properties WordPress generates from theme.json.
+ *
+ * The values are copied from the block-starter theme. They are hardcoded, so
+ * this file needs updating when block-starter changes or when a component
+ * starts to use a slug that isn't here.
+ *
+ * Radius sizes (settings.border.radiusSizes) are not in block-starter. The
+ * values below are made up for the demo, and match the component fallbacks.
+ */
+:root {
+	/* Colors: settings.color.palette */
+	--wp--preset--color--black: #000000;
+	--wp--preset--color--white: #ffffff;
+	--wp--preset--color--base: #ffffff;
+	--wp--preset--color--contrast: #000000;
+	--wp--preset--color--accent-1: #c8102e;
+	--wp--preset--color--accent-2: #2b2b2b;
+	--wp--preset--color--accent-3: #595959;
+	--wp--preset--color--accent-4: #8c8c8c;
+	--wp--preset--color--accent-5: #bfbfbf;
+	--wp--preset--color--accent-6: #e5e5e5;
+
+	/* Font families: settings.typography.fontFamilies */
+	--wp--preset--font-family--body: Helvetica, Arial, sans-serif;
+	--wp--preset--font-family--heading: Georgia, 'Times New Roman', serif;
+	--wp--preset--font-family--monospace: ui-monospace, monospace;
+
+	/* Font sizes: settings.typography.fontSizes */
+	--wp--preset--font-size--x-small: 0.65rem;
+	--wp--preset--font-size--small: 0.8rem;
+	--wp--preset--font-size--medium: 0.9rem;
+	--wp--preset--font-size--normal: 1rem;
+	--wp--preset--font-size--larger: 1.25rem;
+	--wp--preset--font-size--large: 1.75rem;
+	--wp--preset--font-size--x-large: 3.375rem;
+	--wp--preset--font-size--xx-large: 4rem;
+	--wp--preset--font-size--xxx-large: 8.25rem;
+
+	/* Spacing: settings.spacing.spacingSizes */
+	--wp--preset--spacing--10: 0.25rem;
+	--wp--preset--spacing--20: 0.5rem;
+	--wp--preset--spacing--30: clamp(0.75rem, 0.65rem + 0.4vw, 1rem);
+	--wp--preset--spacing--40: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+	--wp--preset--spacing--50: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
+	--wp--preset--spacing--60: clamp(2rem, 1.5rem + 2vw, 4rem);
+	--wp--preset--spacing--70: clamp(3rem, 2rem + 4vw, 6rem);
+	--wp--preset--spacing--80: clamp(4rem, 2.5rem + 6vw, 9rem);
+
+	/* Radius sizes: settings.border.radiusSizes */
+	--wp--preset--border-radius--10: 0.125rem;
+	--wp--preset--border-radius--20: 0.25rem;
+	--wp--preset--border-radius--30: 0.5rem;
+	--wp--preset--border-radius--40: 1rem;
+	--wp--preset--border-radius--pill: 9999px;
+
+	/* Line heights: settings.custom.lineHeight */
+	--wp--custom--line-height--small: 1.2;
+	--wp--custom--line-height--medium: 1.4;
+	--wp--custom--line-height--normal: 1.6;
+	--wp--custom--line-height--large: 2;
+}

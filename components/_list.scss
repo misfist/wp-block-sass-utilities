@@ -1,0 +1,65 @@
+// components/_list.scss
+/// Indent of a list, on the side where the text starts.
+///
+/// Wide enough for the marker, and in em so it follows the font size. It
+/// replaces the browser's 40px, which is too much. Uses padding-inline-start,
+/// so it flips in right-to-left languages.
+///
+/// @type Number|String
+$list-indent: 1.25em !default;
+
+/// Margin above and below a list.
+///
+/// @type Number|String
+$list-margin: 0 !default;
+
+/// Space between list items.
+///
+/// @type Number|String
+$list-spacing-item: 0.25em !default;
+
+/// Color of list markers, such as bullets and numbers.
+///
+/// Any CSS color value. When it is null, markers keep the color of the text.
+///
+/// @type Color|String|null
+$list-color-marker: null !default;
+
+/// Base list look.
+///
+/// Applied below to ul and ol. A theme can include it on other selectors.
+@mixin list {
+	display: flex;
+	flex-direction: column;
+	gap: $list-spacing-item;
+	margin: $list-margin;
+	padding-inline-start: $list-indent;
+
+	:where(li > ul, li > ol) {
+		margin-top: $list-spacing-item;
+	}
+
+	@if $list-color-marker {
+		:where(li)::marker {
+			color: $list-color-marker;
+		}
+	}
+}
+
+/// List without markers, indent or margin.
+///
+/// Applied below to the .no-bullets class. A theme can include it on other
+/// selectors, such as a menu list.
+@mixin no-bullets {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:where(ul, ol) {
+	@include list;
+}
+
+:where(.no-bullets) {
+	@include no-bullets;
+}

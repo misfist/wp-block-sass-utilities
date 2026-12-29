@@ -1,0 +1,51 @@
+// Demo stylesheet.
+
+@use '../config' as *;
+
+// This loads every component at once. A project can load them one at a time
+// instead, by replacing the line below with the components it wants:
+//
+//   @use '../components/button';
+//   @use '../components/card';
+//   @use '../components/menu';
+//   @use '../components/form';
+//   @use '../components/form-float-label';
+//   @use '../components/list';
+//   @use '../components/icon';
+//   @use '../components/accordion';
+//   @use '../components/tooltip';
+//   @use '../components/modal';
+//
+// Overrides go in `with (...)` on the first load of a module, such as
+// `@use '../components/button' with ($button-radius: 0);`.
+@use '../components';
+
+
+body {
+    font: font( 'body' );
+    color: color( 'contrast' );
+    font-family: font( 'body' );
+    line-height: line-height( 'small', 1.2 );
+}
+
+main {
+    width: min(calc(100% - 2 * #{$fluid-padding}), 1200px);
+    margin-inline: auto;
+
+    > p {
+        font-size: font-size( 'larger' );
+        font-style: italic;
+    }
+}
+
+section {
+    margin-top: spacing( '60' );
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+    font-family: font( 'heading' );
+}
+
+a {
+    color: color( 'accent-1' );
+}
