@@ -340,7 +340,7 @@ The variables below belong to `components/`, and are configured on `@use 'wp-blo
 | `$button-color` | `color('base')` |
 | `$button-background-color-hover` | `color('accent-1')` |
 | `$button-color-hover` | `color('base')` |
-| `$button-radius` | `radius(pill, 9999px)` |
+| `$button-radius` | `var(--wp--custom--border-radius--pill, 9999px)` |
 | `$button-padding` | `spacing(20, 0.5rem) spacing(40, 1.5rem)` |
 | `$button-text-transform` | `none` |
 | `$button-letter-spacing` | `normal` |
@@ -361,7 +361,7 @@ The text color and hover text color are emitted outside `:where()`, so a theme's
 
 | Variable | Default |
 |---|---|
-| `$card-radius` | `radius(30, 0.5rem)` |
+| `$card-radius` | `radius(large, 0.5rem)` |
 | `$card-border-width` | `1px` |
 | `$card-border-color` | `color('accent-5')` |
 | `$card-shadow` | `none` |
@@ -400,7 +400,7 @@ A menu is a list of links. The list inside any `nav` is a menu, and a `ul` or `o
 | `$menu-padding` | `spacing(20, 0.5rem)`, around the whole menu |
 | `$menu-gap` | `spacing(20, 0.5rem)`, between items and between the parts of an item |
 | `$menu-padding-item` | `spacing(20, 0.5rem) spacing(40, 1.5rem)` |
-| `$menu-radius-item` | `radius(20, 0.25rem)` |
+| `$menu-radius-item` | `radius(medium, 0.25rem)` |
 | `$menu-selectors-item` | `li > :where(a, button, [role='link'])` |
 
 The menu's rules are built on the plain `ul` and `li > a`, so they have real specificity. A theme's link color and the list component's `ul` rule don't override them.
@@ -421,7 +421,7 @@ The defaults read `theme.json`, using the slugs from `block-starter`. A theme ca
 | `$form-color-field` | `color('contrast')` |
 | `$form-border-width-field` | `1px` |
 | `$form-border-color-field` | `color('contrast')` |
-| `$form-radius-field` | `radius(20, 0.25rem)` |
+| `$form-radius-field` | `radius(medium, 0.25rem)` |
 | `$form-padding-field` | `spacing(20, 0.5rem) spacing(30, 1rem)` |
 | `$form-color-focus` | `color('accent-1')` |
 | `$form-width-focus` | `2px` |
@@ -462,7 +462,7 @@ A checkbox can also be indeterminate, which shows a minus. A radio's checked sta
 | `$form-choice-background-color` | `color('base')` |
 | `$form-choice-background-color-checked` | `color('accent-1')` |
 | `$form-choice-color` | `color('base')`, the color of the mark |
-| `$form-choice-radius-checkbox` | `radius(10, 0.125rem)` |
+| `$form-choice-radius-checkbox` | `radius(small, 0.125rem)` |
 | `$form-choice-size-mark-checkbox` | `0.75em` |
 | `$form-choice-ring-radio` | `0.35em` |
 | `$form-choice-gap` | `spacing(20, 0.5rem)` |
@@ -472,7 +472,7 @@ A checkbox can also be indeterminate, which shows a minus. A radio's checked sta
 | `$form-choice-width-switch` | `2.25em` |
 | `$form-choice-background-color-switch` | `color('accent-5')` |
 | `$form-choice-background-color-knob-switch` | `color('white')` |
-| `$form-choice-radius-switch` | `radius(pill, 9999px)` |
+| `$form-choice-radius-switch` | `var(--wp--custom--border-radius--pill, 9999px)` |
 | `$form-choice-duration-switch` | `100ms` |
 
 ### Form Float Label
@@ -563,7 +563,7 @@ The label is the `::before` pseudo-element and the arrow is the `::after` one, s
 |---|---|
 | `$tooltip-background-color` | `color-mix(in srgb, color('contrast') 80%, transparent)`, so the page shows through a little |
 | `$tooltip-color` | `color('base')` |
-| `$tooltip-radius` | `radius(20, 0.25rem)` |
+| `$tooltip-radius` | `radius(medium, 0.25rem)` |
 | `$tooltip-padding` | `spacing(20, 0.5rem) spacing(30, 1rem)` |
 | `$tooltip-font-size` | `font-size('small')` |
 | `$tooltip-size-arrow` | `5px`, also the gap between the tooltip and its element. A whole number of pixels, because browsers round a border width down and a fractional size leaves a gap between the arrow and the label |
@@ -598,7 +598,7 @@ A popover doesn't trap focus and doesn't make the page behind it inert, which a 
 |---|---|
 | `$modal-background-color` | `color('base')` |
 | `$modal-color` | `color('contrast')` |
-| `$modal-radius` | `radius(30, 0.5rem)` |
+| `$modal-radius` | `radius(large, 0.5rem)` |
 | `$modal-shadow` | `none` |
 | `$modal-max-width` | `32rem`, up to the width of the screen |
 | `$modal-padding` | `spacing(40, 1.5rem)` |

@@ -43,7 +43,7 @@ $modal-color: color('contrast') !default;
 /// when the theme doesn't define it.
 ///
 /// @type Number|String
-$modal-radius: radius(30, 0.5rem) !default;
+$modal-radius: radius(large, 0.5rem) !default;
 
 /// Box shadow of the modal.
 ///

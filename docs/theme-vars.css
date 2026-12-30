@@ -48,11 +48,14 @@
 	--wp--preset--spacing--80: clamp(4rem, 2.5rem + 6vw, 9rem);
 
 	/* Radius sizes: settings.border.radiusSizes */
-	--wp--preset--border-radius--10: 0.125rem;
-	--wp--preset--border-radius--20: 0.25rem;
-	--wp--preset--border-radius--30: 0.5rem;
-	--wp--preset--border-radius--40: 1rem;
-	--wp--preset--border-radius--pill: 9999px;
+	--wp--preset--border-radius--none: 0;
+	--wp--preset--border-radius--small: 0.125rem;
+	--wp--preset--border-radius--medium: 0.25rem;
+	--wp--preset--border-radius--large: 0.5rem;
+	--wp--preset--border-radius--x-large: 9999px;
+
+	/* Radius alias: settings.custom.border-radius */
+	--wp--custom--border-radius--pill: var(--wp--preset--border-radius--x-large);
 
 	/* Line heights: settings.custom.lineHeight */
 	--wp--custom--line-height--small: 1.2;

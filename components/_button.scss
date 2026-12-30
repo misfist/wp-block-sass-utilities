@@ -26,7 +26,7 @@ $button-color-hover: color('base') !default;
 /// Corner radius of a button.
 ///
 /// @type Number|String
-$button-radius: radius(pill, 9999px) !default;
+$button-radius: var(--wp--custom--border-radius--pill, 9999px) !default;
 
 /// Padding of a button, vertical then horizontal.
 ///

@@ -53,7 +53,7 @@ $menu-padding-item: spacing(20, 0.5rem) spacing(40, 1.5rem) !default;
 /// Corner radius of a menu item.
 ///
 /// @type Number|String
-$menu-radius-item: radius(20, 0.25rem) !default;
+$menu-radius-item: radius(medium, 0.25rem) !default;
 
 /// Selector of the elements that become menu items, inside a list item.
 ///
