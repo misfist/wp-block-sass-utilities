@@ -32,7 +32,7 @@ $tooltip-color: color('base') !default;
 /// when the theme doesn't define it.
 ///
 /// @type Number|String
-$tooltip-radius: radius(20, 0.25rem) !default;
+$tooltip-radius: radius(medium, 0.25rem) !default;
 
 /// Padding of the tooltip, vertical then horizontal.
 ///

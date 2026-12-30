@@ -49,7 +49,7 @@ $form-choice-color: color('base') !default;
 /// Corner radius of a checkbox.
 ///
 /// @type Number|String
-$form-choice-radius-checkbox: radius(10, 0.125rem) !default;
+$form-choice-radius-checkbox: radius(small, 0.125rem) !default;
 
 /// Width and height of the check mark and the dash.
 ///
@@ -99,7 +99,7 @@ $form-choice-background-color-knob-switch: color('white') !default;
 /// Corner radius of a switch.
 ///
 /// @type Number|String
-$form-choice-radius-switch: radius(pill, 9999px) !default;
+$form-choice-radius-switch: var(--wp--custom--border-radius--pill, 9999px) !default;
 
 /// Duration of the knob's slide and the color change.
 ///

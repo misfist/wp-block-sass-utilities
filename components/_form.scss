@@ -61,7 +61,7 @@ $form-border-color-field: color('contrast') !default;
 /// Corner radius of fields.
 ///
 /// @type Number|String
-$form-radius-field: radius(20, 0.25rem) !default;
+$form-radius-field: radius(medium, 0.25rem) !default;
 
 /// Padding of fields, vertical then horizontal.
 ///

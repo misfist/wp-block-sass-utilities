@@ -194,13 +194,13 @@ $slug-digits: ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
 /// define the size gets nothing, so a fallback value can be passed. It is
 /// used when the custom property doesn't exist.
 ///
-/// @param {String|Number} $slug Radius size slug, e.g. 10, 20, 30.
+/// @param {String|Number} $slug Radius size slug, e.g. small, medium, large.
 /// @param {Number|String|null} $fallback [null] Value used when the size isn't defined.
 /// @return {String} CSS var() reference, with the fallback when one is given.
 ///
 /// @example scss
-///   radius(20);          /// var(--wp--preset--border-radius--20)
-///   radius(20, 0.25rem); /// var(--wp--preset--border-radius--20, 0.25rem)
+///   radius(medium);          /// var(--wp--preset--border-radius--medium)
+///   radius(medium, 0.25rem); /// var(--wp--preset--border-radius--medium, 0.25rem)
 @function radius($slug, $fallback: null) {
 	$reference: preset('border-radius', $slug);
 
