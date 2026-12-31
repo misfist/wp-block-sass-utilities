@@ -56,7 +56,7 @@ $list-color-marker: null !default;
 	list-style: none;
 }
 
-:where(ul, ol) {
+:where(ul, ol):where(:not(#wpadminbar *)) {
 	@include list;
 }
 
