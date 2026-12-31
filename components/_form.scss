@@ -359,7 +359,6 @@ $form-selectors-field: (
 @mixin form-choice-label {
 	display: flex;
 	align-items: center;
-	width: fit-content;
 	cursor: pointer;
 }
 
