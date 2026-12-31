@@ -4,12 +4,11 @@
 
 // Base form styles.
 //
-// Unlike the other components, this module emits CSS when it is loaded. It
-// is not forwarded from components/index.scss, so a theme loads it only by
-// its own path:
+// Loading this module emits its CSS. To change
+// a default, load it with configuration:
 //
 //   @use 'wp-block-sass-utilities/components/form' with (
-//     $form-font-size-field: 'larger'
+//     $form-font-size-field: var(--wp--preset--font-size--larger)
 //   );
 //
 // Every selector is wrapped in :where(), which gives it no specificity. A
@@ -141,6 +140,109 @@ $form-color-label: color('contrast') !default;
 /// @type String
 $form-spacing-label: spacing(20, 0.5rem) !default;
 
+// Checkbox, radio and switch.
+//
+// Markup: a label that wraps the input and the label text. A switch is a
+// checkbox with role="switch". None of them need JavaScript.
+//
+//   <label><input type="checkbox"> Remember me</label>
+//   <label><input type="radio" name="size"> Small</label>
+//   <label><input type="checkbox" role="switch"> Notifications</label>
+//
+// The check mark and the indeterminate dash are icons from the icon
+// component, so loading this module loads the icons and the form first.
+
+/// Width and height of a checkbox or radio. In em, so it follows the font
+/// size.
+///
+/// @type Number
+$form-choice-size: 1.25em !default;
+
+/// Border width of a checkbox, radio or switch.
+///
+/// @type Number
+$form-choice-border-width: 1px !default;
+
+/// Border color of a checkbox or radio at rest.
+///
+/// @type Color|String
+$form-choice-border-color: color('contrast') !default;
+
+/// Background color of a checkbox or radio at rest.
+///
+/// @type Color|String
+$form-choice-background-color: color('base') !default;
+
+/// Background and border color of a checkbox or radio when it is checked.
+///
+/// @type Color|String
+$form-choice-background-color-checked: color('accent-1') !default;
+
+/// Color of the check mark, the dash and the radio dot.
+///
+/// @type Color|String
+$form-choice-color: color('base') !default;
+
+/// Corner radius of a checkbox.
+///
+/// @type Number|String
+$form-choice-radius-checkbox: radius(small, 0.125rem) !default;
+
+/// Width and height of the check mark and the dash.
+///
+/// @type Number
+$form-choice-size-mark-checkbox: 0.75em !default;
+
+/// Width of the ring around a checked radio. The dot is what's left inside.
+///
+/// @type Number
+$form-choice-ring-radio: 0.35em !default;
+
+/// Space between a checkbox, radio or switch and its label text.
+///
+/// @type Number|String
+$form-choice-gap: spacing(20, 0.5rem) !default;
+
+/// Color of the outline on a focused checkbox, radio or switch.
+///
+/// @type Color|String
+$form-choice-color-focus: $form-color-focus !default;
+
+/// Width of the outline on a focused checkbox, radio or switch.
+///
+/// @type Number
+$form-choice-width-focus: $form-width-focus !default;
+
+/// Opacity of a disabled checkbox, radio or switch.
+///
+/// @type Number
+$form-choice-opacity-disabled: 0.5 !default;
+
+/// Width of a switch. Its height is $form-choice-size.
+///
+/// @type Number
+$form-choice-width-switch: 2.25em !default;
+
+/// Background and border color of a switch at rest.
+///
+/// @type Color|String
+$form-choice-background-color-switch: color('accent-5') !default;
+
+/// Background color of the switch knob.
+///
+/// @type Color|String
+$form-choice-background-color-knob-switch: color('white') !default;
+
+/// Corner radius of a switch.
+///
+/// @type Number|String
+$form-choice-radius-switch: var(--wp--custom--border-radius--pill, 9999px) !default;
+
+/// Duration of the knob's slide and the color change.
+///
+/// @type Number
+$form-choice-duration-switch: 100ms !default;
+
 /// Selectors of every field type that gets the base look.
 ///
 /// Types left out, such as checkbox, radio, file, range and color, have a
@@ -249,4 +351,159 @@ $form-selectors-field: (
 
 :where(label):where(:not(#wpadminbar *)) {
 	@include form-label;
+}
+
+/// Label that wraps a checkbox, radio or switch.
+///
+/// The label is as wide as its content, with the input beside the text.
+@mixin form-choice-label {
+	display: flex;
+	align-items: center;
+	width: fit-content;
+	cursor: pointer;
+}
+
+/// Box shared by a checkbox and a radio.
+@mixin form-choice {
+	appearance: none;
+	display: inline-grid;
+	place-content: center;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	width: $form-choice-size;
+	height: $form-choice-size;
+	margin: 0;
+	margin-inline-end: $form-choice-gap;
+	border: $form-choice-border-width solid $form-choice-border-color;
+	background-color: $form-choice-background-color;
+	color: $form-choice-color;
+	font-size: inherit;
+	vertical-align: middle;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: $form-choice-width-focus solid $form-choice-color-focus;
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		opacity: $form-choice-opacity-disabled;
+		cursor: not-allowed;
+	}
+}
+
+/// Checkbox look, on top of the shared box.
+///
+/// The check mark and the dash are the ::before pseudo-element, drawn with
+/// the icon mixins.
+@mixin form-checkbox {
+	border-radius: $form-choice-radius-checkbox;
+
+	&:checked,
+	&:indeterminate {
+		border-color: $form-choice-background-color-checked;
+		background-color: $form-choice-background-color-checked;
+	}
+
+	&:checked::before {
+		@include icon-check;
+		width: $form-choice-size-mark-checkbox;
+		height: $form-choice-size-mark-checkbox;
+		content: '';
+	}
+
+	// After the checked rule, so the dash wins when both apply.
+	&:indeterminate::before {
+		@include icon-minus;
+		width: $form-choice-size-mark-checkbox;
+		height: $form-choice-size-mark-checkbox;
+		content: '';
+	}
+}
+
+/// Radio look, on top of the shared box.
+///
+/// A checked radio thickens its border into a ring, and the dot is what's
+/// left in the middle.
+@mixin form-radio {
+	border-radius: 50%;
+
+	&:checked {
+		border-width: $form-choice-ring-radio;
+		border-color: $form-choice-background-color-checked;
+		background-color: $form-choice-color;
+	}
+}
+
+/// Switch look.
+///
+/// A checkbox with role="switch". The track is the input, and the knob is its
+/// ::before pseudo-element.
+@mixin form-switch {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	width: $form-choice-width-switch;
+	height: $form-choice-size;
+	margin: 0;
+	margin-inline-end: $form-choice-gap;
+	border: $form-choice-border-width solid $form-choice-background-color-switch;
+	border-radius: $form-choice-radius-switch;
+	background-color: $form-choice-background-color-switch;
+	font-size: inherit;
+	vertical-align: middle;
+	cursor: pointer;
+	transition-property: background-color, border-color;
+	transition-duration: $form-choice-duration-switch;
+
+	&::before {
+		display: block;
+		height: 100%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background-color: $form-choice-background-color-knob-switch;
+		content: '';
+		transition: margin-inline-start $form-choice-duration-switch ease-in-out;
+	}
+
+	&:checked {
+		border-color: $form-choice-background-color-checked;
+		background-color: $form-choice-background-color-checked;
+	}
+
+	&:checked::before {
+		margin-inline-start: calc(#{$form-choice-width-switch} - #{$form-choice-size});
+	}
+
+	&:focus-visible {
+		outline: $form-choice-width-focus solid $form-choice-color-focus;
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		opacity: $form-choice-opacity-disabled;
+		cursor: not-allowed;
+	}
+}
+
+:where(label:has(input[type='checkbox'], input[type='radio'])) {
+	@include form-choice-label;
+}
+
+:where(input[type='checkbox']:not([role='switch']), input[type='radio']) {
+	@include form-choice;
+}
+
+:where(input[type='checkbox']:not([role='switch'])) {
+	@include form-checkbox;
+}
+
+:where(input[type='radio']) {
+	@include form-radio;
+}
+
+:where(input[type='checkbox'][role='switch']) {
+	@include form-switch;
 }
