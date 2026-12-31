@@ -1,5 +1,7 @@
 # wp-block-sass-utilities
 
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+
 Sass utilities for WordPress block themes: functions, mixins and variables. Everything is built on the custom properties WordPress generates from `theme.json`, so the package has no colors, sizes or fonts of its own. A theme supplies those, and the package reads them.
 
 It's one part of a theme's SCSS, not the whole of it. The utilities live in `config/`. Ready-made components live separately in `components/`: button, card, menu, form, list, icon, accordion, tooltip and modal. Each one styles base elements or classes when it's loaded, and exposes its mixins for any other selector. A theme loads them only if it wants them.
