@@ -110,17 +110,19 @@ $button-selectors: (
 	'input[type="reset"]'
 ) !default;
 
-:where(#{$button-selectors}) {
+:where(#{$button-selectors}):where(:not(#wpadminbar *)) {
 	@include button;
 }
 
 // Text color sits outside :where() so a theme's link color can't override it.
-#{$button-selectors} {
-	color: $button-color;
+@each $selector in $button-selectors {
+	#{$selector}:where(:not(#wpadminbar *)) {
+		color: $button-color;
 
-	&:hover,
-	&:focus {
-		color: $button-color-hover;
+		&:hover,
+		&:focus {
+			color: $button-color-hover;
+		}
 	}
 }
 

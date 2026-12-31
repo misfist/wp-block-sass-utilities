@@ -216,7 +216,7 @@ $form-selectors-field: (
 	min-width: $form-min-width;
 }
 
-:where(#{$form-selectors-field}) {
+:where(#{$form-selectors-field}):where(:not(#wpadminbar *)) {
 	@include form-field;
 }
 
@@ -239,14 +239,14 @@ $form-selectors-field: (
 	}
 }
 
-:where(input[type='number']) {
+:where(input[type='number']):where(:not(#wpadminbar *)) {
 	@include form-field-sizing;
 }
 
-:where(select) {
+:where(select):where(:not(#wpadminbar *)) {
 	@include form-select;
 }
 
-:where(label) {
+:where(label):where(:not(#wpadminbar *)) {
 	@include form-label;
 }
