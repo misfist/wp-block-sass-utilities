@@ -29,11 +29,12 @@ $list-color-marker: null !default;
 ///
 /// Applied below to ul and ol. A theme can include it on other selectors.
 @mixin list {
-	display: flex;
-	flex-direction: column;
-	gap: $list-spacing-item;
 	margin: $list-margin;
 	padding-inline-start: $list-indent;
+
+	:where(li:not(:last-child)) {
+		margin-bottom: $list-spacing-item;
+	}
 
 	:where(li > ul, li > ol) {
 		margin-top: $list-spacing-item;
