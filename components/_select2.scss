@@ -1,0 +1,248 @@
+// components/_select2.scss
+@use '../config/functions' as *;
+@use 'form' as *;
+@use 'icon' as *;
+
+// Select2.
+//
+// Styles Select2 and SelectWoo, WooCommerce's fork of it, to match the form
+// fields. Most of the look comes from the form component, so a theme that has
+// configured the form has configured this too.
+//
+// Load it after the form or the components are configured:
+//
+//   @use 'wp-block-sass-utilities/components' with (...);
+//   @use 'wp-block-sass-utilities/components/select2';
+//
+// It isn't forwarded by components/index.scss, because only a site that runs
+// Select2 needs it. It also can't use :where() like the other components.
+// Select2's own stylesheet has real specificity, so these selectors repeat the
+// container class to outrank it.
+//
+// Select2 adds the open list to the end of <body>, outside the field's own
+// container, so the rules are emitted at the top level.
+
+/// Width and height of the arrow.
+///
+/// @type Number
+$select2-size-arrow: $form-size-arrow-select !default;
+
+/// Distance of the arrow from the end edge of the field.
+///
+/// @type Number|String
+$select2-offset-arrow: $form-offset-arrow-select !default;
+
+/// Opacity of a disabled field.
+///
+/// @type Number
+$select2-opacity-disabled: 0.5 !default;
+
+/// Background color of the chips in a multiple select.
+///
+/// @type Color|String
+$select2-background-color-chip: color-mix(in srgb, color('contrast') 10%, transparent) !default;
+
+/// Text color of the chips.
+///
+/// @type Color|String
+$select2-color-chip: $form-color-field !default;
+
+/// Corner radius of the chips.
+///
+/// @type Number|String
+$select2-radius-chip: radius(small, 0.125rem) !default;
+
+/// Padding of the chips, vertical then horizontal.
+///
+/// With no vertical padding, a field with one row of chips is the same height
+/// as the other fields.
+///
+/// @type String
+$select2-padding-chip: 0 spacing(20, 0.5rem) !default;
+
+/// Space between the chips.
+///
+/// @type Number|String
+$select2-gap-chip: spacing(10, 0.25rem) !default;
+
+/// Stacking order of the open list.
+///
+/// @type Number
+$select2-z-index-dropdown: 1051 !default;
+
+/// Padding around the search field in the open list.
+///
+/// @type Number|String
+$select2-padding-search: spacing(20, 0.5rem) !default;
+
+/// Padding of an option, vertical then horizontal.
+///
+/// @type String
+$select2-padding-option: $form-padding-field !default;
+
+/// Background color of the option under the pointer or the keyboard.
+///
+/// @type Color|String
+$select2-background-color-option-highlighted: color('contrast') !default;
+
+/// Text color of the option under the pointer or the keyboard.
+///
+/// @type Color|String
+$select2-color-option-highlighted: color('base') !default;
+
+/// Background color of an option that is already selected.
+///
+/// @type Color|String
+$select2-background-color-option-selected: $select2-background-color-chip !default;
+
+/// Field look, for a single and a multiple select.
+///
+/// Include it on the Select2 container.
+@mixin select2-field {
+	.select2-selection {
+		@include form-field;
+		height: auto;
+		min-height: 0;
+	}
+
+	// Typing happens in an input inside the field, so the field itself doesn't
+	// always have the focus.
+	&.select2-container--focus .select2-selection,
+	&.select2-container--open .select2-selection {
+		border: $form-border-width-field solid $form-color-focus;
+		outline: $form-width-focus solid $form-color-focus;
+		outline-offset: 0;
+	}
+
+	&.select2-container--disabled .select2-selection {
+		background-color: $form-background-color-field;
+		opacity: $select2-opacity-disabled;
+	}
+
+	.select2-selection .select2-selection__rendered {
+		padding: 0;
+		color: inherit;
+		line-height: inherit;
+	}
+
+	.select2-selection .select2-selection__placeholder {
+		color: inherit;
+		opacity: $form-opacity-placeholder;
+	}
+
+	.select2-selection--single .select2-selection__rendered {
+		padding-inline-end: calc(#{$select2-offset-arrow} + #{$select2-size-arrow});
+	}
+
+	.select2-selection--single .select2-selection__arrow {
+		display: flex;
+		align-items: center;
+		inset-block: 0;
+		inset-inline: auto $select2-offset-arrow;
+		width: auto;
+		height: auto;
+
+		b {
+			@include icon-chevron;
+			position: static;
+			width: $select2-size-arrow;
+			height: $select2-size-arrow;
+			margin: 0;
+			border: 0;
+		}
+	}
+
+	&.select2-container--open .select2-selection__arrow b {
+		rotate: 180deg;
+	}
+
+	// The chips, then the input for finding another one.
+	.select2-selection--multiple .select2-selection__rendered {
+		display: flex;
+		flex-flow: row wrap;
+		align-items: center;
+		gap: $select2-gap-chip;
+		margin: 0;
+	}
+
+	.select2-selection--multiple .select2-selection__choice {
+		margin: 0;
+		padding: $select2-padding-chip;
+		border: 0;
+		border-radius: $select2-radius-chip;
+		background-color: $select2-background-color-chip;
+		color: $select2-color-chip;
+	}
+
+	.select2-selection--multiple .select2-selection__choice__remove {
+		color: inherit;
+	}
+
+	// An input inside the field. It is type="search", so it would get the look
+	// of a field as well, and show as a box in a box.
+	.select2-search--inline .select2-search__field {
+		height: auto;
+		min-height: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		outline: 0;
+		background: none;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+	}
+}
+
+/// Look of the open list and its search field.
+///
+/// Include it on the Select2 container.
+@mixin select2-dropdown {
+	.select2-dropdown {
+		z-index: $select2-z-index-dropdown;
+		border: $form-border-width-field solid $form-color-focus;
+		border-radius: $form-radius-field;
+		background-color: $form-background-color-field;
+		color: $form-color-field;
+		font-family: $form-font-family-field;
+		font-size: $form-font-size-field;
+		line-height: $form-line-height-field;
+	}
+
+	.select2-search--dropdown {
+		padding: $select2-padding-search;
+	}
+
+	.select2-search--dropdown .select2-search__field {
+		@include form-field;
+	}
+
+	.select2-results .select2-results__group {
+		padding: $select2-padding-option;
+	}
+
+	// A group is an option too, and its padding would indent every option in it.
+	.select2-results .select2-results__option:not([role='group']) {
+		margin: 0;
+		padding: $select2-padding-option;
+
+		// Select2 4.0 and SelectWoo mark a selected option with an attribute,
+		// and Select2 4.1 with a class.
+		&[aria-selected='true'],
+		&[data-selected='true'],
+		&.select2-results__option--selected {
+			background-color: $select2-background-color-option-selected;
+		}
+
+		// After the selected rule, so the highlight wins when both apply.
+		&.select2-results__option--highlighted {
+			background-color: $select2-background-color-option-highlighted;
+			color: $select2-color-option-highlighted;
+		}
+	}
+}
+
+.select2-container.select2-container--default {
+	@include select2-field;
+	@include select2-dropdown;
+}

@@ -4,7 +4,7 @@
 
 Sass utilities for WordPress block themes: functions, mixins and variables. Everything is built on the custom properties WordPress generates from `theme.json`, so the package has no colors, sizes or fonts of its own. A theme supplies those, and the package reads them.
 
-It's one part of a theme's SCSS, not the whole of it. The utilities live in `config/`. Ready-made components live separately in `components/`: button, card, menu, form, list, icon, accordion, tooltip and modal. Each one styles base elements or classes when it's loaded, and exposes its mixins for any other selector. A theme loads them only if it wants them.
+It's one part of a theme's SCSS, not the whole of it. The utilities live in `config/`. Ready-made components live separately in `components/`: button, card, menu, form, list, icon, accordion, tooltip, modal and select2. Each one styles base elements or classes when it's loaded, and exposes its mixins for any other selector. A theme loads them only if it wants them.
 
 [A demo of every component](https://misfist.github.io/wp-block-sass-utilities/) is hosted on GitHub Pages.
 
@@ -30,6 +30,7 @@ It's one part of a theme's SCSS, not the whole of it. The utilities live in `con
 | Form | `input` (no type, text, email, tel, url, password, search, number), `textarea`, `select`, `label` | `form-field()`, `form-field-sizing()`, `form-select()`, `form-label()` |
 | Form choice | `label` that wraps a checkbox or radio, `input[type="checkbox"]`, `input[type="radio"]`, `input[type="checkbox"][role="switch"]` | `form-choice-label()`, `form-choice()`, `form-checkbox()`, `form-radio()`, `form-switch()` |
 | Form float label | `label` with a `span` and a field, `.form-float-label` | `form-float-label()` |
+| Select2 | `.select2-container.select2-container--default`. Not loaded with the other components | `select2-field()`, `select2-dropdown()` |
 | List | `ul`, `ol`, `.no-bullets` | `list()`, `no-bullets()` |
 | Icon | `.icon-chevron`, `.icon-plus`, `.icon-minus`, `.icon-check`, `.icon-close`, `.icon-hamburger` | `icon()`, `icon-chevron()`, `icon-plus()`, `icon-minus()`, `icon-check()`, `icon-close()`, `icon-hamburger()` |
 | Accordion | `details` | `accordion()` |
@@ -100,8 +101,10 @@ The exceptions are buttons and menus. A theme's link color is the rule that most
 
 There are two ways to load them:
 
-- **Load all:** `@use 'wp-block-sass-utilities/components';` loads every component in the [components table](#components-components).
+- **Load all:** `@use 'wp-block-sass-utilities/components';` loads every component in the [components table](#components-components), except Select2.
 - **Load one:** `@use 'wp-block-sass-utilities/components/form';` loads only the form. The other components load the same way, such as `components/button`.
+
+Select2 is the exception to load all. Only a site that runs Select2 needs it, so it's loaded on its own, after the form or the components are configured. See [Select2](#select2).
 
 Overrides go in `with (...)` on the first `@use`. The variables hold values, so a theme can pass any CSS value, or a call to one of the package's functions to read another `theme.json` slug:
 
@@ -495,6 +498,40 @@ A float label sits inside an empty field and floats to the top when the field is
 
 Loading it loads the form first, so its rules come after the form's label rule.
 
+### Select2
+
+Styles Select2 and SelectWoo, WooCommerce's fork of it, to match the form fields. Most of the look comes from the form component, so a theme that has configured the form has configured this too. It isn't forwarded by `components/index.scss`, so it's loaded on its own, after the form or the components are configured:
+
+```scss
+@use 'wp-block-sass-utilities/components' with (
+	$form-color-focus: color('accent-2')
+);
+@use 'wp-block-sass-utilities/components/select2';
+```
+
+It doesn't use `:where()` like the other components. Select2's own stylesheet has real specificity, so its selectors repeat the container class to outrank it. Select2 adds the open list to the end of `<body>`, outside the field's own container, so the rules are emitted at the top level.
+
+`select2-field()` styles the field, for a single and a multiple select, and `select2-dropdown()` styles the open list and its search field. Both are included on `.select2-container.select2-container--default` when the component is loaded, and can be included on another Select2 container.
+
+| Variable | Default |
+|---|---|
+| `$select2-size-arrow` | `$form-size-arrow-select` |
+| `$select2-offset-arrow` | `$form-offset-arrow-select` |
+| `$select2-opacity-disabled` | `0.5` |
+| `$select2-background-color-chip` | `color-mix(in srgb, color('contrast') 10%, transparent)` |
+| `$select2-color-chip` | `$form-color-field` |
+| `$select2-radius-chip` | `radius(small, 0.125rem)` |
+| `$select2-padding-chip` | `0 spacing(20, 0.5rem)` |
+| `$select2-gap-chip` | `spacing(10, 0.25rem)` |
+| `$select2-z-index-dropdown` | `1051` |
+| `$select2-padding-search` | `spacing(20, 0.5rem)` |
+| `$select2-padding-option` | `$form-padding-field` |
+| `$select2-background-color-option-highlighted` | `color('contrast')` |
+| `$select2-color-option-highlighted` | `color('base')` |
+| `$select2-background-color-option-selected` | `$select2-background-color-chip` |
+
+The chips are the selected items in a multiple select. With no vertical padding, a field with one row of chips is the same height as the other fields. The input inside a multiple select, where a new item is typed, has the form look removed, so it doesn't show as a box inside the field.
+
 ### List
 
 | Variable | Default |
@@ -662,6 +699,7 @@ components/_menu.scss
 components/_form.scss
 components/_form-choice.scss
 components/_form-float-label.scss
+components/_select2.scss  Not forwarded by components/index.scss. Loaded on its own.
 components/_list.scss
 components/_icon.scss
 components/_accordion.scss
