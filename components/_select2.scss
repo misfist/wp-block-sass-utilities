@@ -9,15 +9,9 @@
 // fields. Most of the look comes from the form component, so a theme that has
 // configured the form has configured this too.
 //
-// Load it after the form or the components are configured:
-//
-//   @use 'wp-block-sass-utilities/components' with (...);
-//   @use 'wp-block-sass-utilities/components/select2';
-//
-// It isn't forwarded by components/index.scss, because only a site that runs
-// Select2 needs it. It also can't use :where() like the other components.
-// Select2's own stylesheet has real specificity, so these selectors repeat the
-// container class to outrank it.
+// It can't use :where() like the other components. Select2's own stylesheet
+// has real specificity, so these selectors repeat the container class to
+// outrank it.
 //
 // Select2 adds the open list to the end of <body>, outside the field's own
 // container, so the rules are emitted at the top level.
